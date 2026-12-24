@@ -1,6 +1,6 @@
 # Proposed architecture
 
-**Status — proposed for owner review.** There is no implementation. See the [decision register](DECISIONS.md) for alternatives and pending choices. The design serves the [MVP](PRD.md) in a single monorepo with separate frontend and backend applications.
+**Status — proposed for owner review.** SF-013 implements the Next.js 16, TypeScript and Tailwind CSS foundation in `frontend/` using pnpm. The remaining stack is proposed. See the [decision register](DECISIONS.md) for pending choices. The design serves the [MVP](PRD.md) in a single monorepo with separate frontend and backend applications.
 
 ## Application boundaries
 

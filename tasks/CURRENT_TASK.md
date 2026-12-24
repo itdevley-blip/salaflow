@@ -2,37 +2,39 @@
 
 ## Task ID and phase
 
-SF-012 — Phase 01.2, Development Environment Verification (next planned task).
+SF-013 — Phase 01.3, Frontend Foundation.
 
 ## Objective
 
-Determine whether the workspace can support the proposed frontend and backend foundations and identify remaining prerequisites.
+Provide a reproducible Next.js 16 frontend that can be checked, built and served independently.
 
 ## Scope
 
-Once authorized, verify Node.js and the package manager, Java 21 JDK and Maven prerequisites, Docker and registry access. Record compatibility issues and remaining blockers.
+Set up the App Router, strict TypeScript, Tailwind CSS and pnpm in `frontend/`. Include a static Khmer and English placeholder and document the development workflow.
 
 ## Relevant references
 
-- [Project status](../PROJECT_STATUS.md) and [prior findings](HISTORY.md)
-- [Roadmap, Phase 01.2](../docs/ROADMAP.md) and [decision U1](../docs/DECISIONS.md)
-- [Proposed application boundaries](../docs/ARCHITECTURE.md)
-- [Deployment prerequisites](../docs/DEPLOYMENT.md)
+- [Project status](../PROJECT_STATUS.md) and [task history](HISTORY.md)
+- [Frontend boundary](../docs/ARCHITECTURE.md) and [roadmap](../docs/ROADMAP.md)
+- [UI guidelines](../docs/UI_UX_GUIDELINES.md) and [development commands](../README.md)
 
 ## Acceptance criteria
 
-- Record observed versions and availability separately from proposed requirements.
-- Report which checks succeeded, failed or remain untested, with evidence and no credentials.
-- Identify blockers and decisions needed before foundation work.
+- Reproduce the installation using the pinned pnpm version and frozen lockfile.
+- Run lint, TypeScript checks and a production build.
+- Verify the root page and compiled CSS with the production server.
+- Check browser rendering, Khmer typography, responsive layout, pinned dependencies and the Git diff.
 
 ## Task-specific constraints
 
-Read-only verification. No installation, scaffolding, architecture changes or publication.
+No business features, backend scaffolding or Phase 01.4 work.
 
 ## Authorization status
 
-Pending project owner approval and explicit Project Manager authorization. Do not start.
+Owner authorized SF-013, a push to `feature/SF-013-frontend-foundation` and a PR targeting `main`. Merge and subsequent phases require separate authorization.
 
 ## Execution status
 
-Not started. No Phase 01.2 checks have run.
+Implemented and verified locally. Frozen installation, lint, type checking and production builds passed, including a clean offline install from the pnpm cache. Development and production servers returned HTTP 200 at `/` with Khmer and English text and compiled Tailwind utilities. No business workflows were exercised.
+
+Chromium 156 rendered the production page at 320×568, 390×844, 768×1024, 844×390 and 1440×900. The system font was Noto Sans Khmer. Text and logo stayed centered without clipping or overlap. After adding the missing tab icon, every viewport passed with no console errors. All 14 direct dependency pins matched the lockfile and installed packages.
