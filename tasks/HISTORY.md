@@ -1,0 +1,30 @@
+# Task history
+
+## Verified milestones
+
+| Phase | Work and verification | Blockers and approvals |
+| --- | --- | --- |
+| 00 | Read-only discovery confirmed an empty checkout on `work`, GitHub read access and a responsive Docker Engine. | Approved per the Phase 01.1.1 brief. Only a Java runtime was found. Neither `javac` nor `mvn` was on PATH. Outbound access was restricted. |
+| 01.1 | Implemented documentation and engineering standards. Verified 16 files, 50 internal links and 46 ignore-rule cases. No application code. | Project Manager report-level review passed. Independent document approval and owner sign-off remain pending. |
+| 01.1.1 | Added the Khmer policy, reviewed all 16 files and prepared the Git plan. Verified 50 links and preservation of all 20 prior roadmap rows. GitHub reported push permission. | No push attempted. Publication requires authorization. Architecture and milestone approvals remain pending. |
+| 01.1.1 follow-up | Added task records, streamlined startup and reporting, and corrected REV-01 in [README](../README.md). Verified 61 links and matched the proposed baseline to all 18 files. | Documentation only. No authorization for Phase 01.2 or Git publication. |
+| SF-BASELINE | Verified the 18-file inventory, 62 internal links, empty index and empty remote before editing. Updated Git rules for verified commits, feature branches and pull requests. | Owner authorized the initial commit and one direct push to create `main` on the empty remote. Architecture decisions and SF-012 remain pending. |
+
+## Review findings
+
+REV-01 is resolved. The README distinguishes report review from final documentation approval. The remaining findings are open under the [decision register](../docs/DECISIONS.md) and [roadmap](../docs/ROADMAP.md).
+
+| Finding | Question to settle | Review point |
+| --- | --- | --- |
+| REV-02 | How can platform operators provision a school without implicit access to school records? | U3, Phase 04 |
+| REV-03 | Which actions and resources can each of the six roles access? | U3, Phase 04 |
+| REV-04 | How will Auth.js, sessions, renewal and revocation work? | U2, Phase 03 |
+| REV-05 | Should PostgreSQL RLS supplement backend enforcement? | U4, Phase 04 |
+| REV-06 | Is attendance recorded per day or per session? | U5, before Phase 10 |
+| REV-07 | How are marks calculated, published and made visible to guardians? | U3 and U5, Phases 04 and 11–12 |
+| REV-08 | Which retention, deletion, hosting and recovery rules apply? | U6, before real data or deployment |
+| REV-09 | How should the initial documentation commit relate to the later foundation integration review? | U1, before publication and at Phase 01.5 |
+
+## Initial documentation baseline
+
+SF-BASELINE covers the root commit `docs: initialize SalaFlow project and agent workflow` only. Publication requires a fresh empty-remote check and confirmation that local HEAD and remote `main` match. The one-time approval cannot be reused for later pushes. Phase 01.5 still covers foundation integration and the remaining U1 decisions.
