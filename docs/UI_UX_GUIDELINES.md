@@ -1,6 +1,6 @@
 # UI and UX guidelines
 
-The proposed design is a modern, professional SaaS interface for everyday school work. Start in light mode and use semantic color tokens to support future dark mode. No components, fonts or screens are implemented.
+The proposed design is a modern, professional SaaS interface for everyday school work. Start in light mode and use semantic color tokens to support future dark mode. The current frontend has only a static placeholder.
 
 ## Layout and reusable patterns
 

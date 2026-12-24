@@ -1,6 +1,6 @@
 # Development roadmap
 
-This is the proposed sequence for the [product scope](PRD.md). Phase 00 is approved. Phase 01.1 is implemented and passed report-level review. Phase 01.1.1 prepares the documentation for independent review and a future Git baseline. Independent documentation, architecture and project owner approvals remain pending. Phase 01.2 has not started. The table describes expected evidence for review, without granting implementation or release authority.
+This is the proposed sequence for the [product scope](PRD.md). See [project status](../PROJECT_STATUS.md) for completed work and pending approvals. The table describes expected evidence for review, without granting implementation or release authority.
 
 | Phase | Milestone | Review evidence |
 | --- | --- | --- |
@@ -26,4 +26,4 @@ This is the proposed sequence for the [product scope](PRD.md). Phase 00 is appro
 | 14 | MVP Deployment and Pilot Testing | Explicit release approval, monitored pilot, feedback and recovery plan. |
 | 15–19 | Product Expansion and Advanced DevOps | Separately prioritize LMS, advanced timetable, interactive teaching tools, AI, mobile applications, billing and measured infrastructure improvements. |
 
-Apply localization, privacy and access checks throughout each relevant phase. Resolve [open decisions](DECISIONS.md) before dependent implementation. The Project Manager must authorize Phase 01.2 before work resumes.
+Apply localization, privacy and access checks throughout each relevant phase. Resolve [open decisions](DECISIONS.md) before dependent implementation.

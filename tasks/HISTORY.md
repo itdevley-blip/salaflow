@@ -9,6 +9,10 @@
 | 01.1.1 | Added the Khmer policy, reviewed all 16 files and prepared the Git plan. Verified 50 links and preservation of all 20 prior roadmap rows. GitHub reported push permission. | No push attempted. Publication requires authorization. Architecture and milestone approvals remain pending. |
 | 01.1.1 follow-up | Added task records, streamlined startup and reporting, and corrected REV-01 in [README](../README.md). Verified 61 links and matched the proposed baseline to all 18 files. | Documentation only. No authorization for Phase 01.2 or Git publication. |
 | SF-BASELINE | Verified the 18-file inventory, 62 internal links, empty index and empty remote before editing. Updated Git rules for verified commits, feature branches and pull requests. | Owner authorized the initial commit and one direct push to create `main` on the empty remote. Architecture decisions and SF-012 remain pending. |
+| SF-012 | Authorized read-only checks confirmed Node 24.22.3, npm 11.19.1, pnpm 11.25.0, Docker Engine and registry metadata access. | Missing full JDK, JAVA_HOME and Maven prompted SF-012.1. No project build or image pull. |
+| SF-012.1 | Installed checksum-verified Temurin 21.0.13.1+2 and Maven 3.9.16 outside Git. Verified fresh shell settings, Java 21 compilation, Maven Central access, packaging and JAR execution. | Owner authorized workspace setup only. The Maven Wrapper and project integration remain untested. Phase 01.3 has not started. |
+| SF-013 | Implemented the Next.js 16 frontend with strict TypeScript, Tailwind CSS and pnpm. Frozen install, lint, type checks, production build and both HTTP smoke checks passed. Repeated the build from a clean offline installation. | Authorized for frontend foundation only. Phase 01.4 remains pending. |
+| SF-013 closing verification | Added the missing tab icon. Chromium verified Khmer rendering and layout at five viewport sizes. All 14 dependency pins matched. Build and audit passed. | Owner authorized a feature branch and PR for review. No merge or SF-014 work. |
 
 ## Review findings
 
