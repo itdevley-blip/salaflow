@@ -8,6 +8,23 @@ Compare the checkout with the required file inventory, including dotfiles. Revie
 
 Run `./mvnw clean verify` in `backend/` with JDK 21. [SalaFlowApplicationTests](../backend/src/test/java/com/salaflow/SalaFlowApplicationTests.java) starts the real web application on a random port. It checks the HTTP status and exact JSON fields of the health response, then checks that management discovery, environment, configuration properties and metrics return 404. Inspect `target/surefire-reports/` for the current run. Verify the executable JAR separately with the [startup instructions](../README.md).
 
+## Combined foundation check
+
+Use a clean copy of the same revision for both applications. Follow the [frontend and backend build instructions](../README.md). Use separate terminals for the two production servers.
+
+1. From `frontend/`, run `pnpm start --hostname 127.0.0.1 --port 3000`. Verify the bilingual page and compiled stylesheet before starting the backend.
+2. From `backend/`, run `java -jar target/salaflow-backend-0.1.0-SNAPSHOT.jar --server.address=127.0.0.1`. Check `http://127.0.0.1:3000/` and `http://127.0.0.1:8090/actuator/health` together. Expect HTTP 200 for both, with only `{"status":"UP"}` on health.
+3. While both are up, compare a direct Node request and requests carrying the frontend origin. From `frontend/`, run the following checks.
+
+   ```sh
+   node -e "fetch('http://127.0.0.1:8090/actuator/health').then(async r => console.log(r.status, await r.json()))"
+   curl -i -H 'Origin: http://127.0.0.1:3000' http://127.0.0.1:8090/actuator/health
+   curl -i -X OPTIONS -H 'Origin: http://127.0.0.1:3000' -H 'Access-Control-Request-Method: GET' http://127.0.0.1:8090/actuator/health
+   ```
+
+   Node can read the JSON. The current backend sends no `Access-Control-Allow-Origin` for that origin, so browser JavaScript cannot read the response across ports. The placeholder makes no API calls. These probes establish process compatibility only.
+4. Stop the frontend and verify health still works. Stop the backend and confirm both ports are free. Record the revision, commands, results and limitations.
+
 ## Planned product checks
 
 | Layer | Evidence to collect once implemented |
