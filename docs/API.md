@@ -1,6 +1,6 @@
 # REST API design guidance
 
-The proposed backend publishes a REST API described with OpenAPI and reviewed through Swagger tooling. No endpoints, schema files or documentation services exist yet.
+The proposed business API will use REST, OpenAPI and Swagger tooling. SF-014 exposes only the Spring Boot Actuator operation `GET /actuator/health`. It returns HTTP 200 with `{"status":"UP"}` when healthy. Component names and diagnostic details are hidden. Discovery and other management routes are not exposed. No product endpoints or OpenAPI schemas exist yet.
 
 ## Contract review before implementation
 

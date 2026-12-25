@@ -1,6 +1,6 @@
 # Proposed architecture
 
-**Status — proposed for owner review.** SF-013 implements the Next.js 16, TypeScript and Tailwind CSS foundation in `frontend/` using pnpm. The remaining stack is proposed. See the [decision register](DECISIONS.md) for pending choices. The design serves the [MVP](PRD.md) in a single monorepo with separate frontend and backend applications.
+**Status — foundations implemented, wider architecture proposed.** SF-013 provides the Next.js 16, TypeScript and Tailwind CSS frontend in `frontend/` using pnpm. SF-014 provides a separate Spring Boot Web MVC application with Java 21 and Maven Wrapper in `backend/`. Only its operational health check is available. See the [decision register](DECISIONS.md) for pending choices and the [MVP](PRD.md) for future product requirements.
 
 ## Application boundaries
 
@@ -14,6 +14,8 @@
 | Delivery | Docker, Docker Compose, GitHub, Jenkins, Google Cloud | Plan local services, source control, automated checks and hosting. See [deployment](DEPLOYMENT.md). |
 
 ## Modular monolith and Clean Architecture
+
+The [backend entry point](../backend/src/main/java/com/salaflow/SalaFlowApplication.java) sits at the `com.salaflow` component scan root. Keep bootstrap code there. Introduce each domain in its own child package when its phase is authorized. Actuator provides the health check without a domain module.
 
 Group backend behavior by domain. Identity and membership determine access. School and academic settings define the academic context. Teacher and student records support assignments and enrollment. Attendance and assessment consume those facts. Reporting reads authorized results. Later LMS and classroom tools should preserve these boundaries.
 

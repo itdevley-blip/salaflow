@@ -29,6 +29,23 @@ pnpm start
 
 Check that `/` returns HTTP 200 with the bilingual notice and loads the compiled Tailwind stylesheet. The App Router entry points are in `src/app/`. Next.js generates `next-env.d.ts` and `.next/` locally. Commit the pnpm lockfile when dependencies change.
 
+## Verify and run the backend
+
+Use a Java 21 JDK and set `JAVA_HOME` to its installation directory. The [Maven Wrapper](backend/.mvn/wrapper/maven-wrapper.properties) downloads Maven 3.9.16 and verifies its SHA-256 checksum. The first build requires access to Maven Central. No system Maven installation, database or identity provider is required.
+
+From the repository root, run the following commands. On Windows use `.\mvnw.cmd` in place of `./mvnw`.
+
+```sh
+cd backend
+./mvnw --version
+./mvnw clean verify
+java -jar target/salaflow-backend-0.1.0-SNAPSHOT.jar
+```
+
+In another terminal, run `curl -fsS http://127.0.0.1:8090/actuator/health`. A healthy process returns HTTP 200 with `{"status":"UP"}`. Set `SERVER_PORT` to change the port and use the same value in the request. Stop the server with Ctrl+C.
+
+The [Spring Boot application](backend/src/main/java/com/salaflow/SalaFlowApplication.java) exposes only a health check. See the [backend tests](docs/TESTING.md) for the HTTP checks performed during verification.
+
 ## Where to start
 
 | Question | Reference |

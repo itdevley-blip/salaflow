@@ -2,7 +2,11 @@
 
 ## Documentation checks for Phase 01.1
 
-Compare the checkout with the required file inventory, including dotfiles. Review the content against the brief, follow relative links, compare MVP boundaries and decisions, inspect for secrets and exercise Git ignore rules on representative paths. Confirm the branch, untracked files and absence of application code. No application test suite exists.
+Compare the checkout with the required file inventory, including dotfiles. Review the content against the brief, follow relative links, compare MVP boundaries and decisions, inspect for secrets and exercise Git ignore rules on representative paths. The original Phase 01.1 deliverables contained no application code.
+
+## Backend foundation checks
+
+Run `./mvnw clean verify` in `backend/` with JDK 21. [SalaFlowApplicationTests](../backend/src/test/java/com/salaflow/SalaFlowApplicationTests.java) starts the real web application on a random port. It checks the HTTP status and exact JSON fields of the health response, then checks that management discovery, environment, configuration properties and metrics return 404. Inspect `target/surefire-reports/` for the current run. Verify the executable JAR separately with the [startup instructions](../README.md).
 
 ## Planned product checks
 
