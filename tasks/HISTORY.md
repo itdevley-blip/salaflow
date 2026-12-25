@@ -16,10 +16,13 @@
 | SF-013 merge | PR #1 merged at `5ccc80a`. Local and remote main matched. | Owner authorized merge after local checks. No GitHub CI was configured. |
 | SF-014 | Spring Boot 4.2.1, Java 21 and Maven Wrapper 3.3.4 with Maven 3.9.16. Clean and cached offline builds each passed five HTTP tests. The executable JAR returned only the overall health status. | Owner authorized backend setup and verification. No blocking issues. Review pending, no Phase 01.5 work. |
 | SF-014 closing verification | Clean build passed all five tests. The packaged JAR returned HTTP 200 with `{"status":"UP"}` at `/actuator/health` and HTTP 404 on eight other paths. | Owner authorized feature branch publication and a PR to `main`. Review pending. No merge or SF-015 work. |
+| SF-014 merge | PR #2 merged at `e501e50`. Local and remote `main` matched. | Owner authorized the merge after local checks. GitHub had no configured checks. |
+| SF-015 | Verified the baseline and both merges. Both builds, five backend tests and three paired page and health checks passed. The static page has no API client. Browser reads across ports are restricted. | Owner authorized the integration review. No local blocker. |
+| SF-015 closing verification | Recorded the [U1 engineering baseline](../docs/DECISIONS.md#u1-integration-review) and resolved REV-09. Lint, type checks, both builds, all five tests and three paired HTTP checks passed again. | On 2026-12-25 the owner accepted the U1 recommendations and authorized closing verification, a feature branch push and a PR to `main`. No merge or Phase 02 work. |
 
 ## Review findings
 
-REV-01 is resolved. The README distinguishes report review from final documentation approval. The remaining findings are open under the [decision register](../docs/DECISIONS.md) and [roadmap](../docs/ROADMAP.md).
+REV-01 is resolved. The README distinguishes report review from final documentation approval. U1 resolved REV-09. REV-02 through REV-08 remain open under the [decision register](../docs/DECISIONS.md) and [roadmap](../docs/ROADMAP.md).
 
 | Finding | Question to settle | Review point |
 | --- | --- | --- |
@@ -30,8 +33,8 @@ REV-01 is resolved. The README distinguishes report review from final documentat
 | REV-06 | Is attendance recorded per day or per session? | U5, before Phase 10 |
 | REV-07 | How are marks calculated, published and made visible to guardians? | U3 and U5, Phases 04 and 11–12 |
 | REV-08 | Which retention, deletion, hosting and recovery rules apply? | U6, before real data or deployment |
-| REV-09 | How should the initial documentation commit relate to the later foundation integration review? | U1, before publication and at Phase 01.5 |
+| REV-09 | How should the initial documentation commit relate to the later foundation integration review? | Resolved under U1. The documentation baseline and SF-015 review remain separate milestones. |
 
 ## Initial documentation baseline
 
-SF-BASELINE covers the root commit `docs: initialize SalaFlow project and agent workflow` only. Publication requires a fresh empty-remote check and confirmation that local HEAD and remote `main` match. The one-time approval cannot be reused for later pushes. Phase 01.5 still covers foundation integration and the remaining U1 decisions.
+SF-BASELINE published the 18-file root commit `356ea86` under one-time authorization. SF-015 confirmed all 18 paths remain among 36 tracked files at `e501e50`. The first-parent history follows `356ea86` → `5ccc80a` (PR #1) → `e501e50` (PR #2). Each merge tree matched its reviewed feature commit. The integration review grants no further direct push permission.
