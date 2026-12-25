@@ -22,7 +22,7 @@ The [architecture](ARCHITECTURE.md) details the proposed stack. Microservices, K
 
 | ID | Question | Evidence needed before selection |
 | --- | --- | --- |
-| U1 | Which tool versions, remaining repository layout and integration workflow should be standardized? | SF-013 authorizes pnpm for the frontend. The [manifest](../frontend/package.json) records the working versions. Review the remaining choices in Phase 01.5. |
+| U1 | Which tool versions, remaining repository layout and integration workflow should be standardized? | The [frontend manifest](../frontend/package.json), [backend POM](../backend/pom.xml) and [Maven Wrapper](../backend/.mvn/wrapper/maven-wrapper.properties) record the working versions for SF-013 and SF-014. Review the remaining choices in Phase 01.5. |
 | U2 | How should browser sessions, logout and token renewal work? Should Auth.js participate? | Phase 03 comparison of Keycloak integration options, exposure risks and revocation behavior. |
 | U3 | Which grants, membership changes, guardian relationships and exceptional platform access are permitted? | Role and resource matrix with denial examples before Phase 04 enforcement. |
 | U4 | Should PostgreSQL RLS supplement application checks? | Evaluate connection pool isolation, privileged jobs, migrations and test coverage before adopting a tenant policy in Phase 04. |

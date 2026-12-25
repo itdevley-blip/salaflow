@@ -2,39 +2,35 @@
 
 ## Task ID and phase
 
-SF-013 — Phase 01.3, Frontend Foundation.
+SF-014 — Phase 01.4, Backend Foundation.
 
 ## Objective
 
-Provide a reproducible Next.js 16 frontend that can be checked, built and served independently.
+Build, test and run a standalone Java 21 service through the Maven Wrapper.
 
 ## Scope
 
-Set up the App Router, strict TypeScript, Tailwind CSS and pnpm in `frontend/`. Include a static Khmer and English placeholder and document the development workflow.
+Set up Spring Boot Web MVC, the application entry point and a minimal Actuator health check in `backend/`. Document the module boundary, build and startup procedure.
 
 ## Relevant references
 
 - [Project status](../PROJECT_STATUS.md) and [task history](HISTORY.md)
-- [Frontend boundary](../docs/ARCHITECTURE.md) and [roadmap](../docs/ROADMAP.md)
-- [UI guidelines](../docs/UI_UX_GUIDELINES.md) and [development commands](../README.md)
+- [Architecture](../docs/ARCHITECTURE.md), [roadmap](../docs/ROADMAP.md) and [testing](../docs/TESTING.md)
 
 ## Acceptance criteria
 
-- Reproduce the installation using the pinned pnpm version and frozen lockfile.
-- Run lint, TypeScript checks and a production build.
-- Verify the root page and compiled CSS with the production server.
-- Check browser rendering, Khmer typography, responsive layout, pinned dependencies and the Git diff.
+- Verify the pinned Maven distribution with Java 21 and run a clean build.
+- Test the health response and confirm sensitive management endpoints are unavailable.
+- Start the packaged JAR and verify its HTTP response independently.
 
 ## Task-specific constraints
 
-No business features, backend scaffolding or Phase 01.4 work.
+No business features or Phase 01.5 integration work.
 
 ## Authorization status
 
-Owner authorized SF-013, a push to `feature/SF-013-frontend-foundation` and a PR targeting `main`. Merge and subsequent phases require separate authorization.
+Owner authorized SF-014, closing verification, a commit and push to `feature/SF-014-backend-foundation` and a PR targeting `main`. Merge and subsequent phases require separate authorization.
 
 ## Execution status
 
-Implemented and verified locally. Frozen installation, lint, type checking and production builds passed, including a clean offline install from the pnpm cache. Development and production servers returned HTTP 200 at `/` with Khmer and English text and compiled Tailwind utilities. No business workflows were exercised.
-
-Chromium 156 rendered the production page at 320×568, 390×844, 768×1024, 844×390 and 1440×900. The system font was Noto Sans Khmer. Text and logo stayed centered without clipping or overlap. After adding the missing tab icon, every viewport passed with no console errors. All 14 direct dependency pins matched the lockfile and installed packages.
+Verified on Linux with Java 21.0.13.1 and Maven 3.9.16. The clean build and an offline repeat without system Maven on PATH each passed all five tests. The packaged service returned HTTP 200 and only the overall status at `/actuator/health`. The test process was stopped. Review pending.

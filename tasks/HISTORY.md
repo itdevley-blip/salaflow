@@ -13,6 +13,9 @@
 | SF-012.1 | Installed checksum-verified Temurin 21.0.13.1+2 and Maven 3.9.16 outside Git. Verified fresh shell settings, Java 21 compilation, Maven Central access, packaging and JAR execution. | Owner authorized workspace setup only. The Maven Wrapper and project integration remain untested. Phase 01.3 has not started. |
 | SF-013 | Implemented the Next.js 16 frontend with strict TypeScript, Tailwind CSS and pnpm. Frozen install, lint, type checks, production build and both HTTP smoke checks passed. Repeated the build from a clean offline installation. | Authorized for frontend foundation only. Phase 01.4 remains pending. |
 | SF-013 closing verification | Added the missing tab icon. Chromium verified Khmer rendering and layout at five viewport sizes. All 14 dependency pins matched. Build and audit passed. | Owner authorized a feature branch and PR for review. No merge or SF-014 work. |
+| SF-013 merge | PR #1 merged at `5ccc80a`. Local and remote main matched. | Owner authorized merge after local checks. No GitHub CI was configured. |
+| SF-014 | Spring Boot 4.2.1, Java 21 and Maven Wrapper 3.3.4 with Maven 3.9.16. Clean and cached offline builds each passed five HTTP tests. The executable JAR returned only the overall health status. | Owner authorized backend setup and verification. No blocking issues. Review pending, no Phase 01.5 work. |
+| SF-014 closing verification | Clean build passed all five tests. The packaged JAR returned HTTP 200 with `{"status":"UP"}` at `/actuator/health` and HTTP 404 on eight other paths. | Owner authorized feature branch publication and a PR to `main`. Review pending. No merge or SF-015 work. |
 
 ## Review findings
 
