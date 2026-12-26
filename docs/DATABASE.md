@@ -1,6 +1,6 @@
 # Database design and integrity
 
-The [proposed tenant model](ARCHITECTURE.md) uses a shared PostgreSQL database and shared schema. This document defines design expectations only. There are no tables or migrations.
+SF-020 provides an empty [local PostgreSQL database](../README.md#run-postgresql-locally) with UTF-8 encoding and SCRAM authentication. Its bootstrap administrator must never become the application account. The backend has no database connection, application tables or migrations. The [shared tenant model](ARCHITECTURE.md) remains proposed.
 
 ## Ownership and relationships
 

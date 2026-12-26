@@ -25,6 +25,12 @@ Use a clean copy of the same revision for both applications. Follow the [fronten
    Node can read the JSON. The current backend sends no `Access-Control-Allow-Origin` for that origin, so browser JavaScript cannot read the response across ports. The placeholder makes no API calls. These probes establish process compatibility only.
 4. Stop the frontend and verify health still works. Stop the backend and confirm both ports are free. Record the revision, commands, results and limitations.
 
+## Local PostgreSQL
+
+After [creating the ignored password file](../README.md#run-postgresql-locally), run [`./scripts/verify-postgres.sh`](../scripts/verify-postgres.sh) from the root. It starts a fresh Compose project on a random loopback port, verifies health and passwordless TCP denial, then writes a synthetic marker. It removes the container and network, starts a different container on the retained volume and checks the exact marker. The script removes only its disposable project and volume on exit. The regular development service can stay running.
+
+For a negative readiness check, use a separate disposable project and a separate secret file. After a healthy first start, run `down`, replace only the disposable password file and start again without removing the volume. Expect `unhealthy` after the retry window. Never change the developer's password file for this test.
+
 ## Planned product checks
 
 | Layer | Evidence to collect once implemented |

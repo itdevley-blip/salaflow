@@ -1,6 +1,23 @@
 # Deployment and recovery plan
 
-**Proposed only.** No images, Compose services, Jenkins jobs, cloud resources or deployments exist. This plan does not authorize provisioning or release.
+**Local PostgreSQL is implemented.** SF-020 provides one [Compose service](../compose.yaml). CI, cloud resources and releases remain proposed. This plan does not authorize provisioning or release.
+
+## Local PostgreSQL
+
+Follow the [setup instructions](../README.md#run-postgresql-locally). The service publishes only on IPv4 loopback. The health check authenticates over TCP and runs `SELECT 1` in `salaflow` every five seconds. The container uses a read-only root filesystem with writable temporary directories and a named data volume. Docker administrators can access local secrets and data. Use a trusted machine and synthetic records.
+
+- The default project is `salaflow`. Its `salaflow_postgres_data` volume mounts at `/var/lib/postgresql/data` for PostgreSQL 17. Keep the same Compose project name to reuse it. `docker compose stop` retains the container. `docker compose down` removes the container and network while retaining the volume. Repeat the documented startup to reconnect it.
+- Docker mounts the ignored password file read-only. The official image sets the administrator password only on first initialization. Replacing the file alone leaves the stored password unchanged and causes an unhealthy service. Restore the matching file and recreate the container. For planned rotation, change the role password securely in an authenticated session and update the file to match. Never log the password or put it in a command argument.
+- A persistent volume is not a backup. Keep a tested backup before changing versions or storage. Review the pinned digest and scan the replacement image before upgrading. A major version change requires an explicit migration and recovery plan. Never delete a volume to troubleshoot startup.
+
+### Image review
+
+SF-020 pins the official PostgreSQL 17.12 Alpine 3.25 image by digest. On 2026-12-26, Trivy 0.70.0 scanned the running image's exact Linux amd64 build with an updated vulnerability database. The result matched the initial scan across 71 distinct CVEs and 79 package findings (1 critical, 32 high, 38 medium, 7 low, 1 unknown). Trivy lacked end-of-life metadata for Alpine 3.25.
+
+- The critical TLS finding (CVE-2025-68121) and 29 high findings concern the Go runtime bundled with `gosu`. The entrypoint uses this helper to switch users. The service does not use it for TLS.
+- Three high entries refer to the same BusyBox FTP download issue (CVE-2026-124747). Startup and health checks perform no FTP downloads. Trivy lists Alpine package version `1.38.0-r12` as the fix for the installed `1.38.0-r9` packages.
+
+These findings remain open. Loopback binding and a read-only root filesystem limit exposure. Keep this setup local with synthetic data. Review an updated upstream digest, rescan it and repeat the [persistence checks](TESTING.md#local-postgresql) before any broader use.
 
 ## Environment boundaries
 
