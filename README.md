@@ -46,6 +46,33 @@ In another terminal, run `curl -fsS http://127.0.0.1:8090/actuator/health`. A he
 
 The [Spring Boot application](backend/src/main/java/com/salaflow/SalaFlowApplication.java) exposes only a health check. See the [backend tests](docs/TESTING.md) for the HTTP checks performed during verification.
 
+## Run PostgreSQL locally
+
+The [Compose service](compose.yaml) runs PostgreSQL 17.12 independently of both applications. Use Docker Engine, Docker Compose v2 with `up --wait`, a POSIX shell and OpenSSL. Run the commands from the repository root. Use synthetic data only.
+
+On first setup, create the local password once. The command refuses to overwrite an existing file. Keep the file with its matching volume.
+
+```sh
+(umask 077 && mkdir -p .secrets && set -C && openssl rand -hex 32 > .secrets/postgres_password)
+```
+
+Start the database and check its status.
+
+```sh
+docker compose config --quiet
+docker compose up -d --wait --wait-timeout 90 postgres
+docker compose ps
+docker compose port postgres 5432
+```
+
+Expect `healthy` and `127.0.0.1:5432`. If the port is busy, set `SALAFLOW_POSTGRES_PORT` in an ignored root `.env` before starting. The database is `salaflow`. The local `postgres` role is for administration only. To query it without displaying the password or installing a host client, run
+
+```sh
+docker compose exec postgres sh -ec 'PGPASSWORD="$(cat "$POSTGRES_PASSWORD_FILE")" exec psql -X -w -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+```
+
+Exit with `\q`. Run [the isolated persistence test](docs/TESTING.md#local-postgresql) with `./scripts/verify-postgres.sh`. Use `docker compose down` to stop the service and retain the named volume. Do not add `--volumes` if you need the data. See [local operations and recovery](docs/DEPLOYMENT.md#local-postgresql) before changing the password, image or volume.
+
 ## Where to start
 
 | Question | Reference |
@@ -57,4 +84,4 @@ The [Spring Boot application](backend/src/main/java/com/salaflow/SalaFlowApplica
 | How should the interface work in both languages? | [UI/UX guidelines](docs/UI_UX_GUIDELINES.md) |
 | How should changes be verified and released? | [Testing](docs/TESTING.md) and [deployment](docs/DEPLOYMENT.md) |
 
-Read [engineering instructions](AGENTS.md) before editing. The [environment example](.env.example) documents how to handle future settings. It defines no required variables. Keep local values and private data out of Git.
+Read [engineering instructions](AGENTS.md) before editing. The [environment example](.env.example) documents the optional local port setting. Keep local values and private data out of Git.

@@ -2,42 +2,40 @@
 
 ## Task ID and phase
 
-SF-015 — Phase 01.5, Git Baseline and Integration Review.
+SF-020 — Phase 02, Docker and Local Infrastructure.
 
 ## Objective
 
-Verify that the merged frontend and backend work alongside each other and record the owner's U1 decisions.
+Run a reproducible local PostgreSQL service and verify readiness and persistence.
 
 ## Scope
 
-Review the initial history, branch strategy, tool versions, repository layout, independent builds and simultaneous local operation.
+Provide a pinned [Compose service](../compose.yaml), local credential setup, a named volume, an authenticated health check and an isolated verification script.
 
 ## Relevant references
 
-- [Project status](../PROJECT_STATUS.md) and [task history](HISTORY.md)
-- [Roadmap](../docs/ROADMAP.md), [U1](../docs/DECISIONS.md#u1-integration-review) and [combined checks](../docs/TESTING.md#combined-foundation-check)
+- [Project status](../PROJECT_STATUS.md), [roadmap](../docs/ROADMAP.md) and [history](HISTORY.md)
+- [Operations](../docs/DEPLOYMENT.md#local-postgresql), [database boundaries](../docs/DATABASE.md) and [test procedure](../docs/TESTING.md#local-postgresql)
 
 ## Acceptance criteria
 
-- Confirm the baseline and PR merge history against remote `main`.
-- Verify dependency pins, both builds, backend tests and simultaneous HTTP responses.
-- Distinguish server reachability from browser access and record the accepted U1 recommendations, remaining limitations and REV-09 outcome.
-- Verify the documentation diff and publish the reviewed commit on the feature branch for a PR to `main`.
+- Validate Compose, restrict the host port to loopback and keep credentials out of Git.
+- Verify authenticated SQL readiness and rejection of missing and incorrect credentials.
+- Confirm a synthetic row survives removal and recreation of its container on the same volume.
 
 ## Task-specific constraints
 
-Review and documentation only. Leave application code, dependencies, CORS and repository settings unchanged. No Phase 02 work.
+Local synthetic data only. No application changes, product schema, migrations, identity services or deployment.
 
 ## Authorization status
 
-On 2026-12-25 the owner accepted U1 and authorized closing verification, a commit and push to `feature/SF-015-integration-review` and a PR targeting `main`. Merge and Phase 02 remain unauthorized.
+Owner authorized SF-020, closing verification, a commit and push to `feature/SF-020-docker-local-infrastructure` and a PR targeting `main`. Merge and Phase 03 require separate authorization.
 
 ## Execution status
 
-Verified on Linux from a clean archive of `e501e50`. All final commands below exited 0.
+Verified on Linux amd64 from `79e971c` plus the SF-020 changes with Docker 29.9.2 and Compose 2.40.3.
 
-- Frontend — `pnpm install --offline --frozen-lockfile` succeeded after access to the local pnpm store was granted. All 14 direct versions matched the lockfile and installation. `pnpm lint`, `pnpm typecheck`, `pnpm build` and `pnpm audit` passed with no reported advisories.
-- Backend — the Maven archive matched the wrapper SHA-256. `./mvnw -o -B -ntp -C clean verify` passed all five HTTP tests with no skips. The packaged application used Java 21 bytecode.
-- Runtime — three paired requests returned HTTP 200 for the bilingual page with compiled CSS and the health response `{"status":"UP"}`. Node read health directly. GET and OPTIONS with the frontend origin returned 200 without browser permission to read the response. Eight additional backend paths and the frontend health path returned 404. Each service worked independently. Both were stopped.
-
-The builds used cached dependencies. No product API, browser session or business workflow exists to test. The browser routing choice remains deferred to the review of U2.
+- `docker compose config --quiet` and `docker compose up -d --wait --wait-timeout 90 postgres` exited 0. A host TCP query confirmed PostgreSQL 17.12, UTF-8, SCRAM authentication and no public tables. An incorrect password was rejected.
+- `./scripts/verify-postgres.sh` exited 0. Both containers became healthy, passwordless TCP failed and the recreated service returned the original marker. The regular development volume was untouched.
+- In a separate project, changing only the secret against the initialized volume produced ten failed probes and an unhealthy state. Both test projects were removed.
+- Closing verification repeated the health and persistence checks and confirmed that the running image matched the [Trivy scan](../docs/DEPLOYMENT.md#image-review). The critical and high findings remain open for review.

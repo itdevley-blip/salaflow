@@ -16,6 +16,8 @@ The owner approved the [U1 engineering baseline](#u1-integration-review) during 
 | P4 | Keycloak with OpenID Connect and JWT, Spring Security, backend RBAC and school membership checks. | Separate identity from school permissions. Membership changes must take effect reliably. |
 | P5 | Docker Compose locally, GitHub and Jenkins for delivery, Google Cloud as the hosting candidate. | Reproducible service setup requires registry access, access controls and cost review. |
 
+SF-020 implements the local PostgreSQL and Docker Compose portions of P3 and P5. The [pinned image](../compose.yaml) keeps local installations reproducible and requires explicit [security and upgrade review](DEPLOYMENT.md#image-review). The tenant schema, Flyway adoption and delivery platform remain proposed.
+
 The [architecture](ARCHITECTURE.md) details the proposed stack. Microservices, Kafka, Redis and Kubernetes are deferred. Require evidence before adding Zustand, Terraform or Ansible.
 
 ## Unresolved decisions

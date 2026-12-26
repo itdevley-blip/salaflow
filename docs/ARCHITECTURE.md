@@ -1,6 +1,6 @@
 # Proposed architecture
 
-**Status — foundations implemented, wider architecture proposed.** SF-013 provides the Next.js 16, TypeScript and Tailwind CSS frontend in `frontend/` using pnpm. SF-014 provides a separate Spring Boot Web MVC application with Java 21 and Maven Wrapper in `backend/`. Only its operational health check is available. See the [decision register](DECISIONS.md) for pending choices and the [MVP](PRD.md) for future product requirements.
+**Status — foundations implemented, wider architecture proposed.** SF-013 provides the Next.js 16, TypeScript and Tailwind CSS frontend in `frontend/` using pnpm. SF-014 provides a separate Spring Boot Web MVC application with Java 21 and Maven Wrapper in `backend/`. Only its operational health check is available. SF-020 runs [local PostgreSQL](DEPLOYMENT.md#local-postgresql) independently. Neither application connects to it. See the [decision register](DECISIONS.md) for pending choices and the [MVP](PRD.md) for future product requirements.
 
 ## Application boundaries
 

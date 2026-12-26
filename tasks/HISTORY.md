@@ -19,6 +19,9 @@
 | SF-014 merge | PR #2 merged at `e501e50`. Local and remote `main` matched. | Owner authorized the merge after local checks. GitHub had no configured checks. |
 | SF-015 | Verified the baseline and both merges. Both builds, five backend tests and three paired page and health checks passed. The static page has no API client. Browser reads across ports are restricted. | Owner authorized the integration review. No local blocker. |
 | SF-015 closing verification | Recorded the [U1 engineering baseline](../docs/DECISIONS.md#u1-integration-review) and resolved REV-09. Lint, type checks, both builds, all five tests and three paired HTTP checks passed again. | On 2026-12-25 the owner accepted the U1 recommendations and authorized closing verification, a feature branch push and a PR to `main`. No merge or Phase 02 work. |
+| SF-015 merge | PR #3 merged at `79e971c` after the local checks passed. Local and remote `main` matched. | Owner authorized the merge. GitHub had no configured checks. |
+| SF-020 | Compose started PostgreSQL 17.12 on loopback. Authentication, negative health and [isolated persistence checks](../docs/TESTING.md#local-postgresql) passed. | Owner authorized local infrastructure. [Image findings](../docs/DEPLOYMENT.md#image-review) remain open for review. No Phase 03 work. |
+| SF-020 closing verification | Health, passwordless connection denial and persistence passed again. A fresh Trivy scan reproduced 1 critical and 32 high package findings. | Owner authorized a feature branch push and PR. Image review remains open. No merge or Phase 03 work. |
 
 ## Review findings
 
