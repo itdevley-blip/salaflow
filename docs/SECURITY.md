@@ -1,12 +1,20 @@
 # Security and student privacy requirements
 
-These controls are requirements for future implementation and review. No identity provider, access policy, audit system or backup is configured.
+SF-030 verifies local Spring browser sessions with Keycloak. Production hosting, school permissions, audit storage and backups remain pending.
 
 ## Identity, sessions and permissions
 
 - Use the proposed Keycloak OpenID Connect flow with OAuth2 authorization code and PKCE for interactive sign-in. Validate access token signature, trusted issuer, intended audience, validity period and permitted algorithms. Reject invalid credentials. Keep identity tokens separate from API authorization.
-- Minimize token lifetime and browser exposure. Keep tokens out of URLs, persistent browser storage and logs. For cookie sessions require Secure, HttpOnly and appropriate SameSite settings, CSRF protection and rotation on privilege change. Restrict redirects and cross-origin access. Test expiry, logout, renewal and revocation. The session model and Auth.js evaluation remain open in [U2](DECISIONS.md).
+- Minimize token lifetime and browser exposure. Keep tokens out of URLs, persistent browser storage and logs. For cookie sessions require Secure, HttpOnly and appropriate SameSite settings, CSRF protection and rotation on privilege change. Restrict redirects and cross-origin access. Test expiry, logout, renewal and revocation. The [U2 evaluation](DECISIONS.md#u2-browser-session-evaluation) records the approved browser design.
 - Require HTTPS for deployed traffic. Use least privilege for application, database, pipeline and operator accounts. Separate administrative duties and environments. Store secrets in approved secret management and rotate after suspected exposure.
+
+## Local token verification
+
+The [realm](../infra/keycloak/salaflow-local-realm.json) permits the test client to use authorization code with S256 PKCE and exact loopback redirects. Implicit and password grants are disabled. The test client checks state, ID token signature, issuer, audience, expiry and nonce. It keeps OAuth tokens in process memory. Use no browser traces, HAR captures or HTTP debug logs during the run.
+
+Spring Security validates RS256 signatures with the fixed realm key set, issuer, timestamps (required expiry), API audience, token type, authorized client and subject. It then requires active [introspection](../backend/src/main/java/com/salaflow/auth/AccessTokens.java) for that subject. This catches logout and revocation before local expiry, at the cost of a provider round trip per request. The API has no cookie session or browser CORS grant. The only authenticated operation confirms identity.
+
+The local browser page and callback share the Spring origin. OAuth tokens stay in the server session. Chromium permits Secure cookies on localhost over HTTP. Cookies are shared across ports, so use only trusted loopback services and keep Keycloak on 127.0.0.1. Require HTTPS and a dedicated host outside local testing. The opaque host-only cookie uses HttpOnly, Secure and SameSite=Lax. Spring rotates its ID after login. The default idle limit is ten minutes. Idle expiry ends local access but an active provider session can still allow SSO. Explicit CSRF-protected logout sends the refresh credential directly to Keycloak and reports unconfirmed provider logout separately.
 
 ## School isolation
 

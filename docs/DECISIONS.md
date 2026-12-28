@@ -24,7 +24,6 @@ The [architecture](ARCHITECTURE.md) details the proposed stack. Microservices, K
 
 | ID | Question | Evidence needed before selection |
 | --- | --- | --- |
-| U2 | How should browser sessions, logout and token renewal work? Should Auth.js participate? | Phase 03 comparison of Keycloak integration options, exposure risks and revocation behavior. |
 | U3 | Which grants, membership changes, guardian relationships and exceptional platform access are permitted? | Role and resource matrix with denial examples before Phase 04 enforcement. |
 | U4 | Should PostgreSQL RLS supplement application checks? | Evaluate connection pool isolation, privileged jobs, migrations and test coverage before adopting a tenant policy in Phase 04. |
 | U5 | How are enrollment dates, attendance units, grading, report release and localized dates defined? | School-reviewed examples and edge cases before each affected domain phase. |
@@ -44,3 +43,17 @@ For each resolution, retain the ID and record the selected option, alternatives,
 | Git workflow and REV-09 | `356ea86` is the documentation baseline. PRs #1 and #2 added the frontend and backend. GitHub reported no branch protection or required checks on `main`. | Keep the integration review separate from the initial publication. Retain task branches and reviewed PRs to `main`. Favor merge commits for traceability over a linear history. Consider requiring passing checks when CI exists. |
 
 The [Git rules](../AGENTS.md#git-workflow) continue to apply. The [history](../tasks/HISTORY.md) records the one-time publication and the two separately authorized merges.
+
+## U2 browser session evaluation
+
+**Approved by the owner during SF-030 closing verification (REV-04).** Spring Security owns server-side sessions. Route browser operations through the same origin, use Secure HttpOnly cookies and defer Auth.js. The [local implementation](SECURITY.md#local-token-verification) uses Spring's OAuth2 client starter (Apache 2.0, version managed by Boot) for OIDC, PKCE and token renewal. Production session infrastructure remains out of scope.
+
+| Option | Benefits | Limits and work required |
+| --- | --- | --- |
+| Auth.js in Next.js with Keycloak | The [Keycloak provider](https://authjs.dev/getting-started/providers/keycloak) supports the Next.js entry point. A database session could keep provider tokens on the server. | Requires a trusted server-side token store, guarded server routes, [refresh rotation](https://authjs.dev/guides/refresh-token-rotation), coordinated logout at both layers and a second runtime handling identity. A local sign-out alone can leave Keycloak SSO active. |
+| Spring Security as the browser-facing backend | Keeps tokens and refresh logic behind one backend boundary. Same-origin routing can avoid exposing bearer tokens to JavaScript. | Requires routing, a protected session store, CSRF checks, token renewal and explicit provider logout. Introspection adds latency and depends on Keycloak availability. |
+| Browser PKCE client | Direct sign-in with fewer server components. | Exposes tokens to browser scripts, needs restrictive cross-origin policy and complicates renewal across tabs. The verification client's in-memory handling is not a browser storage strategy. |
+
+On 2026-12-26 the npm manifests for `next-auth` 4.24.15 (stable) and 5.0.0-beta.32 both declared support for Next.js 16 and React 19. This was a compatibility and design review. Auth.js was neither installed nor runtime-tested.
+
+Rotate the session ID on sign-in, enforce CSRF protection and serialize refresh per session. Clear inactive sessions on validation or renewal failure. End provider SSO on explicit logout and invalidate the application session even if the provider is unavailable. School authorization remains separate.

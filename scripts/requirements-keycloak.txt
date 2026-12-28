@@ -1,0 +1,4 @@
+# Verification tooling only. The application does not ship these packages.
+playwright==1.62.0
+PyJWT[crypto]==2.13.0
+cryptography==50.0.0

@@ -1,6 +1,6 @@
 # Proposed architecture
 
-**Status — foundations implemented, wider architecture proposed.** SF-013 provides the Next.js 16, TypeScript and Tailwind CSS frontend in `frontend/` using pnpm. SF-014 provides a separate Spring Boot Web MVC application with Java 21 and Maven Wrapper in `backend/`. Only its operational health check is available. SF-020 runs [local PostgreSQL](DEPLOYMENT.md#local-postgresql) independently. Neither application connects to it. See the [decision register](DECISIONS.md) for pending choices and the [MVP](PRD.md) for future product requirements.
+**Status — foundations implemented, wider architecture proposed.** SF-013 provides the Next.js 16, TypeScript and Tailwind CSS frontend in `frontend/` using pnpm. SF-014 provides a separate Spring Boot Web MVC application with Java 21 and Maven Wrapper in `backend/`. Only its operational health check is public by default. SF-030 adds a [local authentication probe](API.md#local-authentication-probe) behind an opt-in Spring profile. SF-020 runs [local PostgreSQL](DEPLOYMENT.md#local-postgresql) independently. Neither application connects to it. See the [decision register](DECISIONS.md) for pending choices and the [MVP](PRD.md) for future product requirements.
 
 ## Application boundaries
 
@@ -32,4 +32,4 @@ Within each module, domain rules depend only on domain concepts. Application use
 
 The proposed multi-tenant SaaS model uses a shared PostgreSQL database and shared schema. Tenant-owned records carry `school_id`. Scope queries and enforce [database constraints](DATABASE.md) even for reports and administrative work. Require cross-tenant authorization tests. Evaluate PostgreSQL row-level security (RLS) as additional protection before adoption.
 
-Evaluate Auth.js during authentication design. Defer microservices, Kafka, Redis and Kubernetes until measured constraints justify a change. Terraform and Ansible also require a clear operational need. None of these are MVP prerequisites.
+[U2](DECISIONS.md#u2-browser-session-evaluation) approves Spring-managed browser sessions and same-origin routing. Auth.js is deferred. Defer microservices, Kafka, Redis and Kubernetes until measured constraints justify a change. Terraform and Ansible also require a clear operational need. None of these are MVP prerequisites.
