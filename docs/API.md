@@ -1,6 +1,12 @@
 # REST API design guidance
 
-The proposed business API will use REST, OpenAPI and Swagger tooling. SF-014 exposes only the Spring Boot Actuator operation `GET /actuator/health`. It returns HTTP 200 with `{"status":"UP"}` when healthy. Component names and diagnostic details are hidden. Discovery and other management routes are not exposed. No product endpoints or OpenAPI schemas exist yet.
+The proposed business API will use REST, OpenAPI and Swagger tooling. By default Spring Boot exposes only the Actuator operation `GET /actuator/health`. It returns HTTP 200 with `{"status":"UP"}` when healthy. Component names and diagnostic details are hidden. Discovery and other management routes are not exposed. No product endpoints or OpenAPI schemas exist yet.
+
+## Local authentication probe
+
+In the `keycloak-local` Spring profile, `GET /api/auth/status` accepts an active SalaFlow access token in the Authorization Bearer header. It returns HTTP 200 with only `{"authenticated":true}`. A missing or rejected token receives HTTP 401 with a Bearer challenge. It never returns claims, permissions, cookies or school data. In the default profile this path returns 404. It grants no authority over school operations.
+
+The same profile serves a browser check at `GET /auth/`. Sign-in starts at `/auth/login/keycloak` and returns to `/auth/callback/keycloak`. Use the form on the page for `POST /auth/logout`. Missing or invalid CSRF tokens receive 403. These routes are separate from the stateless bearer probe.
 
 ## Contract review before implementation
 

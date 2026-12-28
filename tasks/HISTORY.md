@@ -22,16 +22,18 @@
 | SF-015 merge | PR #3 merged at `79e971c` after the local checks passed. Local and remote `main` matched. | Owner authorized the merge. GitHub had no configured checks. |
 | SF-020 | Compose started PostgreSQL 17.12 on loopback. Authentication, negative health and [isolated persistence checks](../docs/TESTING.md#local-postgresql) passed. | Owner authorized local infrastructure. [Image findings](../docs/DEPLOYMENT.md#image-review) remain open for review. No Phase 03 work. |
 | SF-020 closing verification | Health, passwordless connection denial and persistence passed again. A fresh Trivy scan reproduced 1 critical and 32 high package findings. | Owner authorized a feature branch push and PR. Image review remains open. No merge or Phase 03 work. |
+| SF-020 merge | PR #4 merged at `ab2bbd0`. Local and remote `main` matched. | Owner authorized the merge. The PostgreSQL image findings remain open. |
+| SF-030 | Verified local Keycloak login, PKCE, token validation, expiry, refresh rotation, logout and revocation. Maven passed 23 tests. Chromium verified Spring session rotation, CSRF, Secure HttpOnly SameSite cookies, concurrent refresh, idle expiry and SSO logout. | Owner approved [U2](../docs/DECISIONS.md#u2-browser-session-evaluation) and PR submission. Open [image findings](../docs/DEPLOYMENT.md#local-keycloak) remain open. No Phase 04 work. |
 
 ## Review findings
 
-REV-01 is resolved. The README distinguishes report review from final documentation approval. U1 resolved REV-09. REV-02 through REV-08 remain open under the [decision register](../docs/DECISIONS.md) and [roadmap](../docs/ROADMAP.md).
+REV-01 is resolved. The README distinguishes report review from final documentation approval. U1 resolved REV-09. U2 resolved REV-04. REV-02, REV-03 and REV-05 through REV-08 remain open under the [decision register](../docs/DECISIONS.md) and [roadmap](../docs/ROADMAP.md).
 
 | Finding | Question to settle | Review point |
 | --- | --- | --- |
 | REV-02 | How can platform operators provision a school without implicit access to school records? | U3, Phase 04 |
 | REV-03 | Which actions and resources can each of the six roles access? | U3, Phase 04 |
-| REV-04 | How will Auth.js, sessions, renewal and revocation work? | U2, Phase 03 |
+| REV-04 | How will Auth.js, sessions, renewal and revocation work? | [SF-030 comparison](../docs/DECISIONS.md#u2-browser-session-evaluation) verified the local flow. Owner approved U2, with Spring-managed sessions and Auth.js deferred. |
 | REV-05 | Should PostgreSQL RLS supplement backend enforcement? | U4, Phase 04 |
 | REV-06 | Is attendance recorded per day or per session? | U5, before Phase 10 |
 | REV-07 | How are marks calculated, published and made visible to guardians? | U3 and U5, Phases 04 and 11–12 |

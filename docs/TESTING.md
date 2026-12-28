@@ -31,6 +31,14 @@ After [creating the ignored password file](../README.md#run-postgresql-locally),
 
 For a negative readiness check, use a separate disposable project and a separate secret file. After a healthy first start, run `down`, replace only the disposable password file and start again without removing the volume. Expect `unhealthy` after the retry window. Never change the developer's password file for this test.
 
+## Keycloak authentication
+
+Run the [SF-030 procedure](../README.md#verify-authentication-locally). The Maven suite covers JWT claims and the default-off endpoint. The [browser verification](../scripts/verify-keycloak.py) submits a synthetic login to the real realm, exchanges the code with PKCE, validates the ID token and calls the Spring API with the access token. It expects invalid credentials, missing or malformed tokens, modified signatures, ID tokens, refresh tokens and expired access tokens to fail.
+
+The test waits through the 20-second access lifetime, renews the session and checks rotation. It confirms logout with Keycloak, requires silent login to fail and checks that the old access token fails before expiry and refresh fails. It separately verifies explicit revocation and reuse denial for a rotated refresh token. A successful run exits 0. Use only local synthetic accounts. The callback server listens on loopback for the duration of the test and suppresses URL logging.
+
+The [Spring session test](../scripts/verify-browser-session.py) uses two independent Chromium contexts. With the one-minute test timeout it checks cookie attributes, rotation, replay denial, CSRF, concurrent requests after access expiry, SSO logout and actual idle expiry. The page and form use the same origin. Allow at least 65 seconds.
+
 ## Planned product checks
 
 | Layer | Evidence to collect once implemented |

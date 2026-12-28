@@ -31,8 +31,9 @@ class SalaFlowApplicationTests {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"/actuator", "/actuator/env", "/actuator/configprops", "/actuator/metrics"})
-    void otherManagementPathsAreNotExposed(String path) throws Exception {
+    @ValueSource(strings = {"/actuator", "/actuator/env", "/actuator/configprops", "/actuator/metrics", "/api/auth/status",
+            "/auth/", "/auth/login/keycloak", "/auth/callback/keycloak", "/auth/logout"})
+    void privateAndLocalOnlyPathsAreNotExposedByDefault(String path) throws Exception {
         assertEquals(404, get(path).statusCode());
     }
 

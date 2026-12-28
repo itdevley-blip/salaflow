@@ -44,7 +44,7 @@ java -jar target/salaflow-backend-0.1.0-SNAPSHOT.jar
 
 In another terminal, run `curl -fsS http://127.0.0.1:8090/actuator/health`. A healthy process returns HTTP 200 with `{"status":"UP"}`. Set `SERVER_PORT` to change the port and use the same value in the request. Stop the server with Ctrl+C.
 
-The [Spring Boot application](backend/src/main/java/com/salaflow/SalaFlowApplication.java) exposes only a health check. See the [backend tests](docs/TESTING.md) for the HTTP checks performed during verification.
+The [Spring Boot application](backend/src/main/java/com/salaflow/SalaFlowApplication.java) exposes only a health check by default. See the [backend tests](docs/TESTING.md) for the HTTP checks performed during verification.
 
 ## Run PostgreSQL locally
 
@@ -72,6 +72,29 @@ docker compose exec postgres sh -ec 'PGPASSWORD="$(cat "$POSTGRES_PASSWORD_FILE"
 ```
 
 Exit with `\q`. Run [the isolated persistence test](docs/TESTING.md#local-postgresql) with `./scripts/verify-postgres.sh`. Use `docker compose down` to stop the service and retain the named volume. Do not add `--volumes` if you need the data. See [local operations and recovery](docs/DEPLOYMENT.md#local-postgresql) before changing the password, image or volume.
+
+## Verify authentication locally
+
+SF-030 provides a disposable Keycloak realm, an opt-in Spring Security endpoint and an automated Chromium login. The Next.js placeholder remains independent. Use a trusted local machine and synthetic data. The in-memory realm is reset whenever Keycloak restarts.
+
+From the repository root, start the identity provider and backend in one terminal. Use a local Docker daemon. On Linux the container runs as UID 1000 and must be able to read the two owner-only files generated under `.secrets/`. Do not grant public read access.
+
+```sh
+./scripts/setup-keycloak.sh
+cd backend
+./mvnw clean verify
+java -jar target/salaflow-backend-0.1.0-SNAPSHOT.jar --spring.profiles.active=keycloak-local --server.servlet.session.timeout=1m
+```
+
+From the root in another terminal, use Python 3 in a dedicated virtual environment outside the checkout. Install the [test dependencies](scripts/requirements-keycloak.txt) once. If Chromium is unavailable on PATH, run `python -m playwright install chromium` in that environment.
+
+```sh
+python -m pip install -r scripts/requirements-keycloak.txt
+python scripts/verify-keycloak.py
+python scripts/verify-browser-session.py
+```
+
+Open `http://localhost:8090/auth/` for the Spring browser check. The one-minute timeout override is for the idle expiry test. Restart Keycloak after changing the realm import. Keep ports 8180 (Keycloak), 8181 (test callback) and 8090 (backend) available on loopback. The [test](docs/TESTING.md#keycloak-authentication) waits for real expiry. Stop the Java process with Ctrl+C and run `docker compose stop keycloak`. No PostgreSQL service or Keycloak administrator is required. See the [U2 evaluation](docs/DECISIONS.md#u2-browser-session-evaluation) before enabling a product login.
 
 ## Where to start
 
