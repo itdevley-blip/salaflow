@@ -27,6 +27,7 @@
 | SF-030 merge | PR #5 merged at `e574a05`. Local and remote main matched. | Owner approved the merge. Image findings remain open. |
 | SF-040 | Verified the [role matrix](../docs/DECISIONS.md#u3-school-permissions) and [RLS](../docs/DECISIONS.md#u4-school-isolation) locally. Maven passed 36 tests. Chromium, Keycloak and PostgreSQL verified membership and grant revocation, relationship checks, school switching, composite keys, missing context and connection reuse. | Owner approved SF-040, U3 and U4. Local verification only. Review pending. Phase 05 has not started. |
 | SF-040 closing verification | Repeated Maven clean verification (36 passed, none skipped) and the PostgreSQL and Keycloak access suite. Six-role checks, revocation, restricted writes and school isolation passed. | Owner authorized feature publication and PR review only. |
+| SF-040 final review and merge | [PR #6](https://github.com/itdevley-blip/salaflow/pull/6) merged at `245d0501aa6297cb74765415b94be58ab913ae18`. The merge tree matched reviewed HEAD `6862906`. Local and remote main synchronized. Maven passed 36 tests. Authentication and persistence regressions passed. A separate HikariCP check verified 80 decisions across four threads on one connection. The restricted login could not bypass RLS. | Owner approved the merge after HEAD and readiness checks. No GitHub CI checks were reported. Phase 04 complete for local scope. [Production blockers](../PROJECT_STATUS.md#open-decisions-and-production-blockers) remain open. SF-050 is planned only. |
 
 ## Review findings
 

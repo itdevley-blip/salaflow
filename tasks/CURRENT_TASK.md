@@ -2,39 +2,37 @@
 
 ## Task ID and phase
 
-SF-040 — Phase 04, RBAC and multi-tenancy.
+SF-050 — Phase 05, Design System & Dashboard.
 
 ## Objective
 
-Enforce and verify explicit role permissions and school isolation.
+Prepare a reusable visual foundation and accessible Khmer and English dashboard shell for SalaFlow.
 
 ## Scope
 
-Spring session identity, backend authorization, the local PostgreSQL access schema and security tests.
+Frontend design tokens, shared controls used by the shell, responsive navigation, school and account context, language selection and dashboard states. Keep business workflows in their respective later phases.
 
 ## Relevant references
 
-- [U3](../docs/DECISIONS.md#u3-school-permissions), [U4](../docs/DECISIONS.md#u4-school-isolation) and [school isolation](../docs/SECURITY.md#school-isolation)
-- [Database controls](../docs/DATABASE.md#school-access-storage) and [verification](../docs/TESTING.md#school-access-verification)
+- [Project status and open risks](../PROJECT_STATUS.md), [roadmap](../docs/ROADMAP.md) and [frontend instructions](../frontend/AGENTS.md)
+- [UI guidelines](../docs/UI_UX_GUIDELINES.md), [testing](../docs/TESTING.md) and [frontend setup](../README.md)
+- [U3 permissions](../docs/DECISIONS.md#u3-school-permissions), [U4 isolation](../docs/DECISIONS.md#u4-school-isolation) and [security](../docs/SECURITY.md#school-isolation)
 
 ## Acceptance criteria
 
-- Exercise all six roles. Deny unrelated resources, inactive membership, wrong actions and cross-school requests.
-- Verify permission changes without signing in again. Keep platform grants separate.
-- Verify RLS under a restricted role, missing context, transaction reuse and tenant foreign keys.
+- Reuse typography, spacing, colors and focus styles. Verify Khmer shaping, mixed-language wrapping and legibility at mobile and desktop widths.
+- Verify sidebar and drawer navigation with keyboard, touch and a screen reader. Check focus restoration, contrast, zoom and language switching.
+- Demonstrate loading, empty, error and available states in both languages. Distinguish zero from unavailable data. Clear stale school context on a school change.
+- Run frontend lint, typecheck and production build. Record browser and accessibility results, including any unverified checks.
 
 ## Task-specific constraints
 
-Local synthetic data only. No Phase 05, deployment or product workflows.
+Use synthetic fixtures for state checks. Never present sample analytics as real school data. Keep authorization on the backend and preserve the SF-040 isolation controls. No new academic workflows, production data or deployment.
 
 ## Authorization status
 
-The owner approved SF-040, U3, U4, closing verification, a feature commit, push and PR to main. Merge and Phase 05 remain unauthorized.
+Planning only. Implementation requires explicit owner authorization for SF-050.
 
 ## Execution status
 
-Local implementation on Linux from `e574a05` plus SF-040 changes. Java 21 Maven Wrapper clean verification passed 36 tests with zero skips. See [history](HISTORY.md) for local integration results and limitations.
-
-`./mvnw -B -ntp -C clean verify`, `python3 -IBu scripts/verify-school-access.py` and `./scripts/verify-postgres.sh` exited 0. V001 passed on an empty database and alongside a retained SF-020 marker. Trivy 0.70.0 found no vulnerabilities in 66 packaged Java dependencies with the 2026-12-31 database. The earlier container findings remain open. No live school data, dashboard or production audit store was tested.
-
-The SF-030 Keycloak and browser-session regression scripts each exited 0 on a direct rerun after an ambiguous outer shell status. The 24 changed files passed link, whitespace and secret checks.
+Not started. Phase 04 completion and verification are recorded in [task history](HISTORY.md).
