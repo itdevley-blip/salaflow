@@ -2,7 +2,7 @@
 
 SalaFlow is a planned Khmer and English educational SaaS platform for Cambodian schools. It brings school operations, student records, learning management and interactive classroom tools into one product vision.
 
-The frontend foundation in [frontend/](frontend/package.json) serves a static home page and a bilingual [component preview](frontend/src/app/components/page.tsx). It requires no credentials, external services or backend. The Project Manager's Phase 01.1 report-level review passed. Final documentation approval remains pending.
+The frontend foundation in [frontend/](frontend/package.json) serves a static home page, a bilingual [component preview](frontend/src/app/components/page.tsx) and a [navigation preview](frontend/src/app/app/layout.tsx) with synthetic school memberships. It requires no credentials, external services or backend. The Project Manager's Phase 01.1 report-level review passed. Final documentation approval remains pending.
 
 ## Run the frontend
 
@@ -14,7 +14,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by Next.js (port 3000 by default). The root route should show SalaFlow and the development notice in both languages. Visit `/components` to try the design system with sample data. Stop the server with Ctrl+C.
+Open the local address printed by Next.js (port 3000 by default). The root route should show SalaFlow and the development notice in both languages. Visit `/components` to try the design system with sample data. Visit `/app` for desktop and mobile navigation. Open the account button to try zero, one or two schools. Stop the server with Ctrl+C.
 
 ## Verify the frontend
 

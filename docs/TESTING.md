@@ -14,6 +14,17 @@ python3 scripts/verify-components.py --screenshots /tmp/salaflow-preview
 
 The [browser check](../scripts/verify-components.py) uses loopback only. It checks the home page and both preview languages at 320, 390, 768, 1024 and 1440 CSS pixels, including text at 200%, actual rendered font families, focus, motion preferences, disabled buttons, validation and retained edits. It runs axe on both languages at 390 and 1440 px. Inspect the optional PNGs for Khmer marks, spacing and contrast. Automated checks do not replace native-reader and screen-reader review.
 
+## Navigation preview
+
+Use the same production server and browser prerequisites as the [component preview](#component-preview). Run both browser suites from the repository root.
+
+```sh
+python3 scripts/verify-navigation.py --screenshots /tmp/salaflow-navigation
+python3 scripts/verify-components.py
+```
+
+The [navigation checks](../scripts/verify-navigation.py) exercise the sidebar, touch drawer, keyboard focus, Escape, history, language changes, membership examples, immediate content replacement, responsive widths and unknown routes. Chromium's accessibility tree must expose one active navigation landmark and the selected school and language. The modal must hide background content from that tree. Check the optional screenshots and test with a native screen reader as a separate review. These local examples make no authentication or school API calls and cannot establish server access control.
+
 ## Backend foundation checks
 
 Run `./mvnw clean verify` in `backend/` with JDK 21. [SalaFlowApplicationTests](../backend/src/test/java/com/salaflow/SalaFlowApplicationTests.java) starts the real web application on a random port. It checks the HTTP status and exact JSON fields of the health response, then checks that management discovery, environment, configuration properties and metrics return 404. Inspect `target/surefire-reports/` for the current run. Verify the executable JAR separately with the [startup instructions](../README.md).
