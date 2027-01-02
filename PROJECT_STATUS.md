@@ -2,7 +2,9 @@
 
 **Phase 04 complete.** The owner approved [U3](docs/DECISIONS.md#u3-school-permissions), [U4](docs/DECISIONS.md#u4-school-isolation) and the merge of [PR #6](https://github.com/itdevley-blip/salaflow/pull/6). Local and remote `main` matched at `245d0501aa6297cb74765415b94be58ab913ae18`. [SF-040 verification](tasks/HISTORY.md) covered all six roles and school isolation with synthetic records in a local environment.
 
-**Phase 05 planning.** [PR #7](https://github.com/itdevley-blip/salaflow/pull/7) merged at `818f93ce299487a84d4213a1e8de715dfcf0d336`. The [three planned tasks](tasks/CURRENT_TASK.md) cover components (SF-050A), navigation (SF-050B) and dashboard integration (SF-050C). All await visual design approval and implementation authorization. The [browser context API](docs/API.md#proposed-sf-050c-browser-context) is proposed only.
+**Phase 05 — SF-050A in review.** [PR #8](https://github.com/itdevley-blip/salaflow/pull/8) merged at `174bcee`. The owner approved the [visual direction](docs/UI_UX_GUIDELINES.md#approved-visual-direction) and SF-050A. The [component preview](frontend/src/app/components/page.tsx) and bilingual controls are implemented on `feature/SF-050A-design-system`. [Local verification](tasks/HISTORY.md) passed. Merge awaits approval.
+
+**Next.** Review SF-050A before authorizing [SF-050B](tasks/CURRENT_TASK.md). B and C remain unstarted. The [browser context API](docs/API.md#proposed-sf-050c-browser-context) is proposed only.
 
 ## Open decisions and production blockers
 

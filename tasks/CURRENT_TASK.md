@@ -1,20 +1,20 @@
-# Phase 05 planning
+# Phase 05 — SF-050A
 
-**Authorization status:** Planning only. All three tasks await owner approval of the visual design and explicit authorization to implement. No UI, dependency, authentication or database change is authorized by this plan.
+**Authorization status.** The owner approved the [visual direction](../docs/UI_UX_GUIDELINES.md#approved-visual-direction), SF-050A implementation and feature PR. Merge, SF-050B and SF-050C require separate authorization.
 
-**Execution status:** SF-050A, SF-050B and SF-050C are unstarted. Review them in order. [Phase 04 is complete](HISTORY.md). All [production blockers](../PROJECT_STATUS.md#open-decisions-and-production-blockers) remain open.
+**Execution status.** SF-050A is implemented and verified locally, pending review. B and C remain unstarted. [Phase 04 is complete](HISTORY.md). All [production blockers](../PROJECT_STATUS.md#open-decisions-and-production-blockers) remain open.
 
 ## Frontend baseline
 
-At `818f93c`, [Next.js 16.5.3 and React 19.3.1](../frontend/package.json) use the App Router, [strict TypeScript](../frontend/tsconfig.json), Tailwind CSS 4 and pnpm. The [root layout](../frontend/src/app/layout.tsx) sets Khmer as the default language. The [home page](../frontend/src/app/page.tsx) is a static bilingual placeholder. [Global CSS](../frontend/src/app/globals.css) uses system fonts with a Noto Sans Khmer fallback. There is no shared component library, locale switcher, dashboard, session client or school selector.
+[Next.js 16.5.3 and React 19.3.1](../frontend/package.json) use the App Router, [strict TypeScript](../frontend/tsconfig.json), Tailwind CSS 4 and pnpm. The [root layout](../frontend/src/app/layout.tsx) defaults to Khmer. The [home page](../frontend/src/app/page.tsx) remains a static placeholder. The [component preview](../frontend/src/app/components/page.tsx) is independent of authentication and school data.
 
 ## SF-050A — Design System & Component Library
 
-**Objective and scope.** Define the reusable visual language and controls needed by the shell. Review palette, typography, spacing, focus, borders, disabled states and feedback patterns. Evaluate shared buttons, links, fields and status messages.
+**Objective and scope.** Define the reusable visual language and controls needed by the shell. Implement design tokens, shared buttons, links, fields, feedback, bilingual messages and a responsive preview based on the approved mockups.
 
 **Acceptance criteria.** Demonstrate Khmer combining marks and mixed-script wrapping, contrast, keyboard focus, accessible labels, zoom and reduced motion. Verify loading, disabled and error states without relying on color alone.
 
-**Constraints.** Await the owner's visual reference or approval of the proposed direction. The current teal placeholder does not settle the palette. Inter, Kantumruy Pro, shadcn/ui, Lucide React and next-intl remain candidates. Review need, compatibility, licenses and security before adding any dependency.
+**Constraints.** Use Deep Teal, Golden Yellow with dark ink, Kantumruy Pro and Inter. Keep demo state local. No application navigation, dashboard integration or backend changes.
 
 ## SF-050B — Application Layout & Navigation
 
