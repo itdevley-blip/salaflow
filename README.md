@@ -2,7 +2,7 @@
 
 SalaFlow is a planned Khmer and English educational SaaS platform for Cambodian schools. It brings school operations, student records, learning management and interactive classroom tools into one product vision.
 
-The frontend foundation in [frontend/](frontend/package.json) serves a static Khmer and English placeholder. It requires no credentials, external services or backend. The Project Manager's Phase 01.1 report-level review passed. Final documentation approval remains pending.
+The frontend foundation in [frontend/](frontend/package.json) serves a static home page and a bilingual [component preview](frontend/src/app/components/page.tsx). It requires no credentials, external services or backend. The Project Manager's Phase 01.1 report-level review passed. Final documentation approval remains pending.
 
 ## Run the frontend
 
@@ -14,7 +14,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by Next.js (port 3000 by default). The root route should show SalaFlow and the development notice in both languages. Stop the server with Ctrl+C.
+Open the local address printed by Next.js (port 3000 by default). The root route should show SalaFlow and the development notice in both languages. Visit `/components` to try the design system with sample data. Stop the server with Ctrl+C.
 
 ## Verify the frontend
 
@@ -24,10 +24,11 @@ From `frontend/`, run each check before starting the production server.
 pnpm lint
 pnpm typecheck
 pnpm build
+pnpm audit
 pnpm start
 ```
 
-Check that `/` returns HTTP 200 with the bilingual notice and loads the compiled Tailwind stylesheet. The App Router entry points are in `src/app/`. Next.js generates `next-env.d.ts` and `.next/` locally. Commit the pnpm lockfile when dependencies change.
+Check that `/` returns HTTP 200 with the bilingual notice and loads the compiled Tailwind stylesheet. The App Router entry points are in `src/app/`. Next.js generates `next-env.d.ts` and `.next/` locally. Commit the pnpm lockfile when dependencies change. Follow the [component checks](docs/TESTING.md#component-preview) for browser verification.
 
 ## Verify and run the backend
 

@@ -6,6 +6,10 @@
 
 The owner approved the [U1 engineering baseline](#u1-integration-review) during SF-015. The wider product architecture and milestones still need separate approval. See [project status](../PROJECT_STATUS.md) for observed implementation and verification.
 
+## SF-050A visual direction
+
+**Approved.** In the SF-050A implementation brief the owner accepted the dashboard mockups as the reference, Deep Teal and Golden Yellow with dark text on yellow, Kantumruy Pro for Khmer and Inter for English. See [implementation guidance](UI_UX_GUIDELINES.md#approved-visual-direction). This approval covers the design system and component preview. The application shell and integration remain pending.
+
 ## Proposed baseline
 
 | ID | Proposal | Reason and trade-off |

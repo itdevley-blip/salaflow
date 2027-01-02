@@ -4,6 +4,16 @@
 
 Compare the checkout with the required file inventory, including dotfiles. Review the content against the brief, follow relative links, compare MVP boundaries and decisions, inspect for secrets and exercise Git ignore rules on representative paths. The original Phase 01.1 deliverables contained no application code.
 
+## Component preview
+
+Follow the [frontend verification steps](../README.md#verify-the-frontend) with the production server on port 3000. Use Chromium and Python Playwright at the [existing pin](../scripts/requirements-keycloak.txt). The frontend development dependencies supply axe-core. From the repository root run:
+
+```sh
+python3 scripts/verify-components.py --screenshots /tmp/salaflow-preview
+```
+
+The [browser check](../scripts/verify-components.py) uses loopback only. It checks the home page and both preview languages at 320, 390, 768, 1024 and 1440 CSS pixels, including text at 200%, actual rendered font families, focus, motion preferences, disabled buttons, validation and retained edits. It runs axe on both languages at 390 and 1440 px. Inspect the optional PNGs for Khmer marks, spacing and contrast. Automated checks do not replace native-reader and screen-reader review.
+
 ## Backend foundation checks
 
 Run `./mvnw clean verify` in `backend/` with JDK 21. [SalaFlowApplicationTests](../backend/src/test/java/com/salaflow/SalaFlowApplicationTests.java) starts the real web application on a random port. It checks the HTTP status and exact JSON fields of the health response, then checks that management discovery, environment, configuration properties and metrics return 404. Inspect `target/surefire-reports/` for the current run. Verify the executable JAR separately with the [startup instructions](../README.md).

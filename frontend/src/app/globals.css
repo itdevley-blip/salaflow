@@ -1,5 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: system-ui, "Noto Sans Khmer", sans-serif;
+  --font-sans: "Inter Variable", "Kantumruy Pro Variable", "Noto Sans Khmer", system-ui, sans-serif;
+  --color-canvas: #f4f8f7;
+  --color-surface: #ffffff;
+  --color-ink: #142f32;
+  --color-muted: #50656c;
+  --color-line: #d7e4e1;
+  --color-control: #778c8c;
+  --color-primary: #006b60;
+  --color-primary-strong: #004e47;
+  --color-banner-start: #d2f3e6;
+  --color-banner-end: #e2f5f8;
+  --color-mint: #e1f5ee;
+  --color-accent: #ffbe47;
+  --color-accent-strong: #f4ac26;
+  --color-info: #4057ba;
+  --color-info-soft: #ebeffe;
+  --color-warning: #8c4b03;
+  --color-warning-soft: #fff3da;
+  --color-danger: #b42336;
+  --color-danger-strong: #901b2b;
+  --color-danger-soft: #ffebee;
+  --color-inactive: #e6edec;
+  --radius-control: 0.625rem;
+  --radius-panel: 1.25rem;
+  --spacing-control: 3rem;
+  --spacing-gutter: clamp(16px, 3vw, 2rem);
+  --spacing-inset: min(1.25rem, 5.5vw);
+  --shadow-panel: 0 2px 3px rgb(20 47 50 / 5%);
+  --text-heading: clamp(1.5rem, 3vw, 2.25rem);
+  --text-heading--line-height: 1.55;
+  --text-section: 1.25rem;
+  --text-section--line-height: 1.65;
+}
+
+@layer base {
+  body {
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-info);
+    outline-offset: 3px;
+  }
+
+  button:enabled, select:enabled {
+    cursor: pointer;
+  }
 }

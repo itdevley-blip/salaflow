@@ -1,6 +1,17 @@
 # UI and UX guidelines
 
-The proposed design is a modern, professional SaaS interface for everyday school work. Start in light mode and use semantic color tokens to support future dark mode. The current frontend has only a static placeholder.
+## Approved visual direction
+
+The owner approved the school dashboard mockups as the SF-050A visual reference. The [component preview](../frontend/src/app/components/preview.tsx) demonstrates the light theme with synthetic values. The illustration comes from the approved school scene. Navigation and dashboard integration remain separate tasks.
+
+- Use the [Tailwind tokens](../frontend/src/app/globals.css) for surfaces, borders, type, focus and states. Pair Deep Teal `#006B60` with white. Always use dark ink `#142F32` on Golden Yellow `#FFBE47`.
+- Space content in 4 px increments with an 8 px base rhythm. Use 10 px control corners, 20 px panel corners and at least 44 px touch targets. Allow controls to grow with text. Keep the 3 px focus outline visible.
+- Reuse [Button, TextLink and Field](../frontend/src/components/ui/controls.tsx) and [Panel and Notice](../frontend/src/components/ui/feedback.tsx). Supply a visible loading label. Give live feedback a status or alert role only when appropriate.
+- Use [typed messages](../frontend/src/i18n/components.ts) for complete phrases in both [locales](../frontend/src/i18n/locales.ts). The preview defaults to Khmer, updates the document language and preserves form edits in memory. It stores no preferences.
+
+### Dependency review
+
+The [pinned frontend packages](../frontend/package.json) include Fontsource variable fonts (OFL-1.1) for self-hosted Inter and Kantumruy Pro, Lucide React (ISC) for consistent icons compatible with React 19 and development-only axe-core (MPL-2.0) for browser checks. These add font assets, imported icons and lockfile maintenance. Review licenses and repeat the audit on upgrades. Native controls and typed catalogs cover this scope without shadcn/ui or next-intl.
 
 ## Layout and reusable patterns
 
@@ -16,7 +27,7 @@ Use table captions, proper header associations and accessible sort controls. Kee
 
 ## Khmer and English
 
-Propose Inter for Latin text and Kantumruy Pro for Khmer, with suitable system fallbacks. Test mixed-script names, combining marks, line height and wrapping with native readers. Avoid fixed text heights and truncation of essential labels. Set page and passage languages, translate complete messages and format dates and numbers by locale. Switching language should preserve the selected school and unsaved work.
+Use Inter for Latin text and Kantumruy Pro for Khmer, with suitable system fallbacks. Test mixed-script names, combining marks, line height and wrapping with native readers. Avoid fixed text heights and truncation of essential labels. Set page and passage languages, translate complete messages and format dates and numbers by locale. Switching language should preserve the selected school and unsaved work.
 
 ## Attendance screen review
 
