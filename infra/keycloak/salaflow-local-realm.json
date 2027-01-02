@@ -18,7 +18,7 @@
       "directAccessGrantsEnabled": false,
       "implicitFlowEnabled": false,
       "serviceAccountsEnabled": false,
-      "redirectUris": ["http://127.0.0.1:8181/callback", "http://localhost:8090/auth/callback/keycloak"],
+      "redirectUris": ["http://127.0.0.1:8181/callback", "http://localhost:8090/auth/callback/keycloak", "http://localhost:3000/auth/callback/keycloak"],
       "webOrigins": [],
       "attributes": {
         "pkce.code.challenge.method": "S256",

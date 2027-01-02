@@ -39,7 +39,7 @@ def sql(statement, actor=None):
 
 
 @contextmanager
-def server(tmp):
+def server(tmp, *, dashboard=False):
     with socket.socket() as port_check:
         port_check.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         port_check.bind(("127.0.0.1", 8090))
@@ -57,9 +57,10 @@ def server(tmp):
     # psql encrypts the password before sending it. Never put it in process arguments.
     sql("\\password sf_access\n" + password + "\n" + password + "\n")
     jar, = (ROOT / "backend/target").glob("salaflow-backend-*.jar")
+    profiles = "keycloak-local,school-local" + (",dashboard-local" if dashboard else "")
     with (tmp / "server.log").open("w") as log:
         process = subprocess.Popen(
-            ["java", "-jar", str(jar), "--spring.profiles.active=keycloak-local,school-local",
+            ["java", "-jar", str(jar), f"--spring.profiles.active={profiles}",
              "--server.servlet.session.timeout=1m"],
             cwd=ROOT / "backend", stdout=log, stderr=log,
             env={**os.environ, "SF_DB_PORT": port, "SF_DB_PASSWORD_FILE": str(secret)}
@@ -83,6 +84,17 @@ def server(tmp):
             process.wait(timeout=30)
 
 
+def test_subject(page):
+    with LOGIN["ThreadingHTTPServer"](("127.0.0.1", 8181), LOGIN["Callback"]) as callback:
+        Thread(target=callback.serve_forever, daemon=True).start()
+        try:
+            tokens = LOGIN["authorize"](page)
+            actor = LOGIN["request"](LOGIN["OIDC"] + "/userinfo", bearer=tokens["access_token"])["sub"]
+        finally:
+            callback.shutdown()
+    return actor
+
+
 def verify(page):
     def probe(path, expected):
         response = page.request.get(APP + "access/" + path, max_redirects=0)
@@ -100,13 +112,7 @@ def verify(page):
         probe(f"{UUID(int=tenant)}/{action}/{UUID(int=target)}", expected)
 
     probe("provision", 401)
-    with LOGIN["ThreadingHTTPServer"](("127.0.0.1", 8181), LOGIN["Callback"]) as callback:
-        Thread(target=callback.serve_forever, daemon=True).start()
-        try:
-            tokens = LOGIN["authorize"](page)
-            actor = LOGIN["request"](LOGIN["OIDC"] + "/userinfo", bearer=tokens["access_token"])["sub"]
-        finally:
-            callback.shutdown()
+    actor = test_subject(page)
     page.goto(APP + "login/keycloak")
     page.wait_for_url(APP)
     page.locator("button").wait_for()

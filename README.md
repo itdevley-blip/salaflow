@@ -2,7 +2,9 @@
 
 SalaFlow is a planned Khmer and English educational SaaS platform for Cambodian schools. It brings school operations, student records, learning management and interactive classroom tools into one product vision.
 
-The frontend foundation in [frontend/](frontend/package.json) serves a static home page, a bilingual [component preview](frontend/src/app/components/page.tsx) and a [navigation preview](frontend/src/app/app/layout.tsx) with synthetic school memberships. It requires no credentials, external services or backend. The Project Manager's Phase 01.1 report-level review passed. Final documentation approval remains pending.
+The [frontend](frontend/package.json) serves a static home page and [component preview](frontend/src/app/components/page.tsx) without a backend. The [dashboard](#verify-the-dashboard-locally) requires the opt-in local integration.
+
+The Project Manager's Phase 01.1 report-level review passed. Final documentation approval remains pending.
 
 ## Run the frontend
 
@@ -14,7 +16,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by Next.js (port 3000 by default). The root route should show SalaFlow and the development notice in both languages. Visit `/components` to try the design system with sample data. Visit `/app` for desktop and mobile navigation. Open the account button to try zero, one or two schools. Stop the server with Ctrl+C.
+Open the local address printed by Next.js (port 3000 by default). The root route should show SalaFlow and the development notice in both languages. Visit `/components` to try the design system with sample data. Use the dashboard procedure for `/app`. Stop the server with Ctrl+C.
 
 ## Verify the frontend
 
@@ -109,6 +111,22 @@ docker compose stop keycloak
 ```
 
 See [school access verification](docs/TESTING.md#school-access-verification) and the [role matrix](docs/DECISIONS.md#u3-school-permissions).
+
+## Verify the dashboard locally
+
+Use only synthetic data on a trusted local machine. Meet the [school access prerequisites](#verify-school-access-locally), including the PostgreSQL password file, Python test environment and free loopback ports. Start Keycloak with the current realm import. If the disposable realm was running before its callback changed, restart that service first. From the repository root run the following in one terminal.
+
+```sh
+./scripts/setup-keycloak.sh
+(cd backend && ./mvnw clean verify)
+cd frontend
+SF_DASHBOARD_LOCAL=1 pnpm build
+pnpm start --hostname 127.0.0.1 --port 3000
+```
+
+From the repository root in another terminal run `python3 scripts/verify-dashboard.py`. The test starts Spring on port 8090 with a disposable database and opens `http://localhost:3000/app` in Chromium. It removes its own database and stops Spring on exit. Stop Next.js with Ctrl+C and stop the disposable identity service with `docker compose stop keycloak` when finished.
+
+For manual local verification, start the packaged backend from `backend/` with `--spring.profiles.active=keycloak-local,school-local,dashboard-local` instead of running the test. Set `SF_DB_PORT` and `SF_DB_PASSWORD_FILE` for an isolated [V001](backend/db/local/V001__school_access.sql) database and its restricted `sf_access` login. An account without seeded active memberships sees the empty state. Use localhost in the browser. [Verification details](docs/TESTING.md#dashboard-integration) distinguish actual sessions from UI fixtures.
 
 ## Where to start
 

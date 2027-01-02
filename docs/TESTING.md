@@ -14,16 +14,16 @@ python3 scripts/verify-components.py --screenshots /tmp/salaflow-preview
 
 The [browser check](../scripts/verify-components.py) uses loopback only. It checks the home page and both preview languages at 320, 390, 768, 1024 and 1440 CSS pixels, including text at 200%, actual rendered font families, focus, motion preferences, disabled buttons, validation and retained edits. It runs axe on both languages at 390 and 1440 px. Inspect the optional PNGs for Khmer marks, spacing and contrast. Automated checks do not replace native-reader and screen-reader review.
 
-## Navigation preview
+## Dashboard integration
 
-Use the same production server and browser prerequisites as the [component preview](#component-preview). Run both browser suites from the repository root.
+Run the [local dashboard procedure](../README.md#verify-the-dashboard-locally). The [live test](../scripts/verify-dashboard.py) uses the registered callback, real Keycloak and an isolated PostgreSQL volume. It verifies session cookies, two tabs, overlapping target IDs, changing grants, membership loss, private no-store responses, renewal, idle expiry, CSRF denial and sign-out. Run the standalone [session](../README.md#verify-authentication-locally) and [school isolation](#school-access-verification) suites separately since they also need port 8090.
+
+Run the following UI regressions with the built Next.js server. The [navigation suite](../scripts/verify-navigation.py) intercepts only test requests to the context APIs. It covers both languages, keyboard and touch, accessibility, zero versus missing counts, delayed responses, revoked access and outages. These screenshots contain fixtures and are not evidence of live school metrics.
 
 ```sh
 python3 scripts/verify-navigation.py --screenshots /tmp/salaflow-navigation
 python3 scripts/verify-components.py
 ```
-
-The [navigation checks](../scripts/verify-navigation.py) exercise the sidebar, touch drawer, keyboard focus, Escape, history, language changes, membership examples, immediate content replacement, responsive widths and unknown routes. Chromium's accessibility tree must expose one active navigation landmark and the selected school and language. The modal must hide background content from that tree. Check the optional screenshots and test with a native screen reader as a separate review. These local examples make no authentication or school API calls and cannot establish server access control.
 
 ## Backend foundation checks
 

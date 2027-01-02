@@ -2,9 +2,9 @@
 
 **Phase 04 complete.** The owner approved [U3](docs/DECISIONS.md#u3-school-permissions), [U4](docs/DECISIONS.md#u4-school-isolation) and the merge of [PR #6](https://github.com/itdevley-blip/salaflow/pull/6). Local and remote `main` matched at `245d0501aa6297cb74765415b94be58ab913ae18`. [SF-040 verification](tasks/HISTORY.md) covered all six roles and school isolation with synthetic records in a local environment.
 
-**Phase 05 — SF-050B.** The owner approved the [SF-050A merge](https://github.com/itdevley-blip/salaflow/pull/9) at `182bb92dc83c2db824ba1a365aa34948dc041592` and authorized SF-050B publication and merge after successful checks. The [navigation shell](frontend/src/app/app/layout.tsx) uses synthetic memberships. See [verification history](tasks/HISTORY.md).
+**Phase 05 — SF-050C.** [PR #10](https://github.com/itdevley-blip/salaflow/pull/10) merged SF-050B at `43dbaaaf489da1b5cc2ab8e014fa07d80af72a17`. The owner approved the [local context contract](docs/API.md#sf-050c-browser-context) and dashboard integration. The [verified local dashboard](tasks/HISTORY.md) uses Spring sessions and authorized school navigation. Sample labels and the bounded local directory require production replacements. No authorized dashboard counts exist yet.
 
-**Next.** Await separate approval for [SF-050C](tasks/CURRENT_TASK.md). No integration work has started. The [browser context API](docs/API.md#proposed-sf-050c-browser-context) remains proposed.
+**Next.** The owner authorized [SF-050C](tasks/CURRENT_TASK.md) publication and merge after checks. Phase 06 is unstarted and requires separate approval.
 
 ## Open decisions and production blockers
 

@@ -8,7 +8,11 @@ The owner approved the [U1 engineering baseline](#u1-integration-review) during 
 
 ## SF-050A visual direction
 
-**Approved.** In the SF-050A implementation brief the owner accepted the dashboard mockups as the reference, Deep Teal and Golden Yellow with dark text on yellow, Kantumruy Pro for Khmer and Inter for English. See [implementation guidance](UI_UX_GUIDELINES.md#approved-visual-direction). This approval covers the design system and component preview. The application shell and integration remain pending.
+**Approved.** In the SF-050A implementation brief the owner accepted the dashboard mockups as the reference, Deep Teal and Golden Yellow with dark text on yellow, Kantumruy Pro for Khmer and Inter for English. See [implementation guidance](UI_UX_GUIDELINES.md#approved-visual-direction). This approval covers the design system and component preview. The shell was subsequently merged in SF-050B.
+
+## SF-050C local integration
+
+**Approved by the owner during SF-050C.** Use the [browser context contract](API.md#sf-050c-browser-context), server-defined sample labels and two candidate schools checked per subject under RLS. Keep Spring sessions, explicit school requests and server-side OAuth credentials. Use the fixed local origin `http://localhost:3000`, the registered callback `/auth/callback/keycloak`, a fixed return to `/app` and a masked CSRF token for logout. Unavailable metrics stay unavailable. Production directories, hosting and authorized metric sources remain open.
 
 ## Proposed baseline
 
