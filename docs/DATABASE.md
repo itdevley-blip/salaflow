@@ -1,6 +1,6 @@
 # Database design and integrity
 
-SF-020 provides an empty [local PostgreSQL database](../README.md#run-postgresql-locally) with UTF-8 encoding and SCRAM authentication. Its bootstrap administrator must never become the application account. The backend has no database connection, application tables or migrations. The [shared tenant model](ARCHITECTURE.md) remains proposed.
+SF-020 provides an empty [local PostgreSQL database](../README.md#run-postgresql-locally) with UTF-8 encoding and SCRAM authentication. Its bootstrap administrator must never become the application account. The default backend remains disconnected. SF-040 uses a separate ephemeral database for the approved school access controls.
 
 ## Ownership and relationships
 
@@ -21,4 +21,10 @@ Validate date ranges, mark bounds and enrollment eligibility. Define the unit of
 2. For existing data, plan additive changes, scoped backfills and validation before tightening constraints. Require explicit approval for destructive steps and document restoration or forward repair.
 3. Verify a clean database and an upgrade from a representative prior schema. Test duplicate, orphan and cross-school writes and a recovery rehearsal with synthetic records.
 
-PostgreSQL row-level security (RLS) is unresolved under [U4](DECISIONS.md). Evaluate transaction-local school context, pooled connection reuse, policy bypass privileges and fail-closed behavior with no context. Backend checks remain required in every case.
+## School access storage
+
+[Local V001](../backend/db/local/V001__school_access.sql) adds an isolated schema and a restricted login in a single transaction. Apply once in a disposable PostgreSQL cluster before enabling both local profiles. It creates new objects only, needs no backfill and leaves earlier tables intact. The previous backend ignores this schema. On failure roll back and rebuild only the disposable test project. No production migration or Flyway installation is included.
+
+All six tenant tables force RLS for reads and writes. Only provisioning authority is global. Every relationship uses school-scoped identifiers. Teaching assignments bind to the precise target representing class, subject, instructional unit and enrollment. Fixture metadata is synthetic. Business modules must derive this mapping from authoritative data. No academic records are stored here.
+
+The read-only API login has SELECT only. A one-connection HikariCP pool exercises reuse. PostgreSQL JDBC binds IDs and transaction-local context. Both dependencies are managed by Spring Boot (HikariCP Apache-2.0, pgJDBC BSD-2-Clause). Each decision rolls back its read transaction even after errors. Missing or cleared context yields no tenant rows. The URL school selects a candidate scope only. RLS limits query mistakes but cannot authenticate the caller or protect against a privileged role or code that can set arbitrary context. Always validate membership in the scoped query. Never use the bootstrap account for requests or jobs. Run jobs one school per transaction with explicit grants. Test writes under a separate temporary restricted role.

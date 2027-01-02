@@ -16,7 +16,7 @@ The owner approved the [U1 engineering baseline](#u1-integration-review) during 
 | P4 | Keycloak with OpenID Connect and JWT, Spring Security, backend RBAC and school membership checks. | Separate identity from school permissions. Membership changes must take effect reliably. |
 | P5 | Docker Compose locally, GitHub and Jenkins for delivery, Google Cloud as the hosting candidate. | Reproducible service setup requires registry access, access controls and cost review. |
 
-SF-020 implements the local PostgreSQL and Docker Compose portions of P3 and P5. The [pinned image](../compose.yaml) keeps local installations reproducible and requires explicit [security and upgrade review](DEPLOYMENT.md#image-review). The tenant schema, Flyway adoption and delivery platform remain proposed.
+SF-020 implements the local PostgreSQL and Docker Compose portions of P3 and P5. The [pinned image](../compose.yaml) keeps local installations reproducible and requires explicit [security and upgrade review](DEPLOYMENT.md#image-review). SF-040 introduces the local access schema and RLS. Flyway adoption and the delivery platform remain proposed.
 
 The [architecture](ARCHITECTURE.md) details the proposed stack. Microservices, Kafka, Redis and Kubernetes are deferred. Require evidence before adding Zustand, Terraform or Ansible.
 
@@ -24,8 +24,6 @@ The [architecture](ARCHITECTURE.md) details the proposed stack. Microservices, K
 
 | ID | Question | Evidence needed before selection |
 | --- | --- | --- |
-| U3 | Which grants, membership changes, guardian relationships and exceptional platform access are permitted? | Role and resource matrix with denial examples before Phase 04 enforcement. |
-| U4 | Should PostgreSQL RLS supplement application checks? | Evaluate connection pool isolation, privileged jobs, migrations and test coverage before adopting a tenant policy in Phase 04. |
 | U5 | How are enrollment dates, attendance units, grading, report release and localized dates defined? | School-reviewed examples and edge cases before each affected domain phase. |
 | U6 | Which hosting region, data retention rules, recovery objectives and pilot release controls apply? | Owner review of privacy obligations, costs and recovery evidence before handling real data or deploying. |
 
@@ -57,3 +55,22 @@ The [Git rules](../AGENTS.md#git-workflow) continue to apply. The [history](../t
 On 2026-12-26 the npm manifests for `next-auth` 4.24.15 (stable) and 5.0.0-beta.32 both declared support for Next.js 16 and React 19. This was a compatibility and design review. Auth.js was neither installed nor runtime-tested.
 
 Rotate the session ID on sign-in, enforce CSRF protection and serialize refresh per session. Clear inactive sessions on validation or renewal failure. End provider SSO on explicit logout and invalidate the application session even if the provider is unavailable. School authorization remains separate.
+
+## U3 school permissions
+
+**Owner approved during SF-040 (REV-02 and REV-03).** The six [PRD roles](PRD.md) define limits. Check the current authenticated identity, active school membership, explicit role and action grant, school-owned target and required relationship together on every request. Multiple grants do not combine evidence across schools, roles or targets. These are authorization decisions only. No resource management operations are exposed.
+
+| Role | Action and required scope | Example denial |
+| --- | --- | --- |
+| Platform Super Admin | Enabled global provisioning grant, checked separately | No student access from provisioning or support status |
+| School Administrator | MANAGE_SETTINGS, MANAGE_STAFF or MANAGE_ENROLLMENT on the corresponding school resource | A settings delegation cannot change staff |
+| Principal | REVIEW_ATTENDANCE or REVIEW_OUTCOMES on the respective school summary | No individual mark edit or implicit second summary |
+| Teacher | RECORD_ATTENDANCE or RECORD_MARK for an eligible learner with an exact assignment | A different target in the same school, another teacher's assignment or an ineligible enrollment |
+| Student | READ_OWN for personal progress released to students | Another learner or guardian-only release |
+| Parent / Guardian | READ_LINKED for an active linked learner and guardian release | Revoked link or student-only release |
+
+New memberships and links default inactive. Removing a grant, disabling a membership or ending a link takes effect on the next check without reauthentication. Deactivation suspends grants. Review existing grants and relationships before reactivation. No exceptional platform access or self-service grant changes. REV-07 still requires U5 to determine publication and grading rules. The checks consume separate release flags, default false.
+
+## U4 school isolation
+
+**Owner approved during SF-040 (REV-05).** Apply PostgreSQL RLS in addition to backend checks and composite tenant keys. Set the school only inside a transaction. Reject absent context. Tenant reads and writes must remain scoped even when identifiers overlap. Use non-owner, non-superuser roles without BYPASSRLS for jobs and requests. Keep migration privileges separate. See [database controls](DATABASE.md#school-access-storage) and [verification](TESTING.md#school-access-verification).

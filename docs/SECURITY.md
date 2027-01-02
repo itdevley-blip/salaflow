@@ -1,6 +1,6 @@
 # Security and student privacy requirements
 
-SF-030 verifies local Spring browser sessions with Keycloak. Production hosting, school permissions, audit storage and backups remain pending.
+SF-030 verifies local Spring browser sessions with Keycloak. SF-040 checks school permissions locally. Production hosting, audit storage and backups remain pending.
 
 ## Identity, sessions and permissions
 
@@ -17,6 +17,8 @@ Spring Security validates RS256 signatures with the fixed realm key set, issuer,
 The local browser page and callback share the Spring origin. OAuth tokens stay in the server session. Chromium permits Secure cookies on localhost over HTTP. Cookies are shared across ports, so use only trusted loopback services and keep Keycloak on 127.0.0.1. Require HTTPS and a dedicated host outside local testing. The opaque host-only cookie uses HttpOnly, Secure and SameSite=Lax. Spring rotates its ID after login. The default idle limit is ten minutes. Idle expiry ends local access but an active provider session can still allow SSO. Explicit CSRF-protected logout sends the refresh credential directly to Keycloak and reports unconfirmed provider logout separately.
 
 ## School isolation
+
+The [access matrix](DECISIONS.md#u3-school-permissions) applies to the [local decision probe](API.md#local-school-access). The server validates the current Keycloak session and uses its subject in the one configured realm. It ignores client role assertions. Each decision reads live grants, relationships and release flags in one statement. A success is never a reusable authorization token. Future business operations must enforce their own checks within the transaction that accesses the resource. A second issuer would require issuer-scoped identity keys.
 
 For every protected operation the backend must authenticate the caller, resolve an active membership, verify the RBAC action and check the resource's school and applicable assignment, ownership or guardian link. Deny missing or ambiguous authorization. Recheck after role changes. Platform administration grants no implicit right to inspect student records.
 

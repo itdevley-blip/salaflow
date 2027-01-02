@@ -8,6 +8,12 @@ In the `keycloak-local` Spring profile, `GET /api/auth/status` accepts an active
 
 The same profile serves a browser check at `GET /auth/`. Sign-in starts at `/auth/login/keycloak` and returns to `/auth/callback/keycloak`. Use the form on the page for `POST /auth/logout`. Missing or invalid CSRF tokens receive 403. These routes are separate from the stateless bearer probe.
 
+## Local school access
+
+With both `keycloak-local` and `school-local`, the authenticated Spring browser session can check `GET /auth/access/provision` or `GET /auth/access/{school}/{action}/{target}`. Use canonical UUIDs and an exact [school action](DECISIONS.md#u3-school-permissions). These endpoints return an empty 204 on authorization. They confer no grant, change no records and return no school data.
+
+Expect 401 without an active session, 400 for invalid action or identifier, and the same 404 for denied or unknown resources. Database failures return 503. Controller errors include only a stable code and a random correlation ID. The security filter can reject anonymous requests before the controller with an empty 401.
+
 ## Contract review before implementation
 
 For each operation specify its owner, caller, action, school scope, relationship checks and minimum response fields. Define required inputs, writable fields, formats, bounds, pagination, supported filters, response codes and errors. Use synthetic examples. Review breaking changes with consumers and agree a migration path before removing fields.

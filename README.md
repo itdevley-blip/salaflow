@@ -96,6 +96,19 @@ python scripts/verify-browser-session.py
 
 Open `http://localhost:8090/auth/` for the Spring browser check. The one-minute timeout override is for the idle expiry test. Restart Keycloak after changing the realm import. Keep ports 8180 (Keycloak), 8181 (test callback) and 8090 (backend) available on loopback. The [test](docs/TESTING.md#keycloak-authentication) waits for real expiry. Stop the Java process with Ctrl+C and run `docker compose stop keycloak`. No PostgreSQL service or Keycloak administrator is required. See the [U2 evaluation](docs/DECISIONS.md#u2-browser-session-evaluation) before enabling a product login.
 
+## Verify school access locally
+
+Use the PostgreSQL password file, Java 21 and Python verification environment described above. Leave ports 8090 and 8181 free. The test starts its own backend and disposable PostgreSQL project. It leaves the developer database untouched.
+
+```sh
+./scripts/setup-keycloak.sh
+(cd backend && ./mvnw clean verify)
+python scripts/verify-school-access.py
+docker compose stop keycloak
+```
+
+See [school access verification](docs/TESTING.md#school-access-verification) and the [role matrix](docs/DECISIONS.md#u3-school-permissions).
+
 ## Where to start
 
 | Question | Reference |
