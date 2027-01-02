@@ -14,6 +14,23 @@ With both `keycloak-local` and `school-local`, the authenticated Spring browser 
 
 Expect 401 without an active session, 400 for invalid action or identifier, and the same 404 for denied or unknown resources. Database failures return 503. Controller errors include only a stable code and a random correlation ID. The security filter can reject anonymous requests before the controller with an empty 401.
 
+## Proposed SF-050C browser context
+
+Planning only. The routes below are proposals awaiting review. Neither exists today. The bearer status probe provides only a boolean, the Spring login page returns HTML and the access probes return decisions without user or school data.
+
+| Proposed same-origin GET | Minimum result and rules |
+| --- | --- |
+| `/api/me` | Validate the current Spring session. Return an opaque user ID, an approved display label and active school choices containing only IDs and display labels. An authenticated user with no active memberships gets an empty list. Platform provisioning alone exposes no schools. |
+| `/api/schools/{schoolId}/context` | Recheck the session and active membership. Return the selected school ID, display label and effective navigation capabilities for that school only. Use a non-disclosing 404 for unknown or inaccessible schools. A navigation capability never authorizes a resource operation. |
+
+**Decisions required before integration**
+
+- Agree the source of account and school labels. The [local client](../backend/src/main/java/com/salaflow/auth/BrowserSecurity.java) requests only the openid scope. The [access schema](../backend/db/local/V001__school_access.sql) contains membership IDs without school names. Define a least-privilege, subject-scoped directory lookup for listing memberships before school selection. The existing RLS policy requires a school context. Do not disable it, grant BYPASSRLS or use the bootstrap account.
+- Agree the browser origin and routing for Next.js, Spring and the registered Keycloak callback. The local callback currently targets localhost port 8090 and login returns to `/auth/`. Define a fixed dashboard return route and CSRF token delivery for logout. Keep OAuth tokens server-side, retain Secure HttpOnly cookies and avoid Auth.js. Neither proposed GET should change server-side selection.
+- Use explicit school selection per request. Treat the requested ID as untrusted. Scope the database transaction under [U4](DECISIONS.md#u4-school-isolation) and enforce [U3](DECISIONS.md#u3-school-permissions) on every protected operation. Define how action grants map to navigation without disclosing restricted records.
+
+**Failure and privacy checks.** Use private, no-store responses. On 401 clear account and tenant state and offer login. On lost membership clear school data and refresh the authorized choices. Handle outages separately from empty results. Discard pending responses from earlier sessions or school selections. Never return raw identity claims, tokens, inaccessible schools or fabricated analytics. Verify two schools, overlapping identifiers, simultaneous tabs and revocation in an existing session.
+
 ## Contract review before implementation
 
 For each operation specify its owner, caller, action, school scope, relationship checks and minimum response fields. Define required inputs, writable fields, formats, bounds, pagination, supported filters, response codes and errors. Use synthetic examples. Review breaking changes with consumers and agree a migration path before removing fields.
