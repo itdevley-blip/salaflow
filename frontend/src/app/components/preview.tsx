@@ -5,11 +5,12 @@ import {
   ArrowDown, ArrowUp, Bell, Check, ClipboardList, LockKeyhole, MousePointerClick,
   Palette, Pencil, Plus, RotateCcw, Save, Trash2, type LucideIcon,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Field, TextLink } from "@/components/ui/controls";
 import { Notice, Panel } from "@/components/ui/feedback";
 import { messages, type Copy } from "@/i18n/components";
-import { defaultLocale, languages, locales, type Locale } from "@/i18n/locales";
+import { languages, locales } from "@/i18n/locales";
+import { useLocale } from "@/i18n/use-locale";
 import logo from "../icon.svg";
 
 function Heading({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
@@ -148,15 +149,8 @@ function Foundations({ text }: { text: Copy }) {
 }
 
 export function ComponentPreview() {
-  const [locale, setLocale] = useState<Locale>(defaultLocale);
+  const [locale, setLocale] = useLocale();
   const text = messages[locale];
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const original = root.lang;
-    root.lang = locale;
-    return () => { root.lang = original; };
-  }, [locale]);
 
   return (
     <div id="top" lang={locale}>

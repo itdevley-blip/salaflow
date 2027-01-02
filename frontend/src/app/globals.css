@@ -51,4 +51,8 @@
   button:enabled, select:enabled {
     cursor: pointer;
   }
+
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
 }

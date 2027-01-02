@@ -2,7 +2,7 @@
 
 ## Approved visual direction
 
-The owner approved the school dashboard mockups as the SF-050A visual reference. The [component preview](../frontend/src/app/components/preview.tsx) demonstrates the light theme with synthetic values. The illustration comes from the approved school scene. Navigation and dashboard integration remain separate tasks.
+The owner approved the school dashboard mockups as the SF-050A visual reference. The [component preview](../frontend/src/app/components/preview.tsx) demonstrates the light theme with synthetic values. The illustration comes from the approved school scene. The [navigation preview](../frontend/src/app/app/layout.tsx) reuses these tokens and controls. Dashboard integration remains pending.
 
 - Use the [Tailwind tokens](../frontend/src/app/globals.css) for surfaces, borders, type, focus and states. Pair Deep Teal `#006B60` with white. Always use dark ink `#142F32` on Golden Yellow `#FFBE47`.
 - Space content in 4 px increments with an 8 px base rhythm. Use 10 px control corners, 20 px panel corners and at least 44 px touch targets. Allow controls to grow with text. Keep the 3 px focus outline visible.
@@ -18,6 +18,12 @@ The [pinned frontend packages](../frontend/package.json) include Fontsource vari
 - Use a persistent sidebar on wide screens and a keyboard-accessible navigation drawer on narrow screens. Keep the current school, page title and account controls clear in the header. Restore focus when a drawer closes.
 - Define consistent design tokens for text styles, colors, spacing, borders, radii and focus indicators. Reuse buttons, form fields, tables, dialogs and status messages. Keep animation minimal and respect reduced motion preferences.
 - Show actions appropriate to the user's school and role. On school change, remove the previous school's roster and counts before loading new data. [Backend authorization](SECURITY.md) remains mandatory.
+
+### Navigation preview
+
+The [shared layout](../frontend/src/components/navigation/shell.tsx) uses a persistent sidebar at 64 rem and above. On narrower screens a modal drawer presents the same links, school choice and language control. Escape restores the opener. Widening the screen while the drawer is open moves focus to the main region. The header account dialog selects a synthetic membership scenario.
+
+Language and school selection last for the mounted layout. Changing schools immediately replaces the previous content subtree. A single school is selected automatically. Without membership, the page explains how to change the example and renders no school content. Navigation links and sample account labels confer no permissions. The section pages contain no academic workflows.
 
 ## Accessible forms and tables
 
