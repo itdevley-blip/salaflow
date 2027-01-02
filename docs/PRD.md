@@ -8,7 +8,7 @@ Khmer and English are primary languages. The product must be accessible, respons
 
 ## Users and access needs
 
-These are intended responsibilities. The exact grants, membership lifecycle and platform access policy remain open in the [decision register](DECISIONS.md). The backend must verify school membership, permitted action and resource scope on each protected request.
+The owner approved these responsibilities and the [access matrix](DECISIONS.md#u3-school-permissions) during SF-040. The backend must verify school membership, permitted action and resource scope on each protected request.
 
 | Role | Intended responsibility | Access boundary |
 | --- | --- | --- |

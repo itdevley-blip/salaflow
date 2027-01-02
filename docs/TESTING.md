@@ -39,6 +39,12 @@ The test waits through the 20-second access lifetime, renews the session and che
 
 The [Spring session test](../scripts/verify-browser-session.py) uses two independent Chromium contexts. With the one-minute test timeout it checks cookie attributes, rotation, replay denial, CSRF, concurrent requests after access expiry, SSO logout and actual idle expiry. The page and form use the same origin. Allow at least 65 seconds.
 
+## School access verification
+
+Run the [local procedure](../README.md#verify-school-access-locally). The [test runner](../scripts/verify-school-access.py) uses a new random Compose project and the pinned PostgreSQL image. It applies V001 alongside an SF-020 marker, checks retention and supplies the restricted runtime login via a temporary owner-only password file. It removes the disposable volume afterwards.
+
+The [SQL checks](../scripts/check-school-isolation.sql) exercise RLS without application filters, absent context, repeated use of a single connection after commit and rollback, a permitted insert, cross-school write denial, composite foreign keys and unchanged records. Chromium logs into the real realm. Requests using that session exercise the six roles against the packaged backend with overlapping target IDs, missing grants, wrong assignments, revoked membership, distinct release audiences and invalid input. Expect 204 for a permitted action, indistinguishable 404 errors for out-of-scope and absent targets, and 401 after logout. No product CRUD, reports, exports or production audit store exist yet.
+
 ## Planned product checks
 
 | Layer | Evidence to collect once implemented |
@@ -57,7 +63,7 @@ Use synthetic schools A and B with similar class names and different rosters. In
 1. Keep the school A teacher identity and substitute school B's school, session or enrollment identifier individually. Expect denial without a leaked name, count or changed record.
 2. Repeat with an unassigned teacher in A and an unlinked guardian. Check lists, details, mutations and exports as applicable. Verify backend denial even when calling the API directly.
 3. Switch schools for the dual member. Confirm old data disappears and privileges from A do not carry into B. Revoke membership and retry with the prior session.
-4. Attempt a mismatched tenant reference at the database boundary. Verify rejection, transaction integrity and appropriate audit behavior. If RLS is adopted, repeat after connection reuse and with absent school context.
+4. Attempt a mismatched tenant reference at the database boundary. Verify rejection, transaction integrity and appropriate audit behavior. Repeat after connection reuse and with absent school context.
 
 ## Evidence standard
 

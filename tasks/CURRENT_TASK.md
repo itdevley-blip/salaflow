@@ -2,37 +2,39 @@
 
 ## Task ID and phase
 
-SF-030 — Phase 03, Authentication and Keycloak.
+SF-040 — Phase 04, RBAC and multi-tenancy.
 
 ## Objective
 
-Verify sign-in, token handling and logout against a real local identity provider. Implement the approved U2 session flow and review image vulnerabilities.
+Enforce and verify explicit role permissions and school isolation.
 
 ## Scope
 
-An isolated local Keycloak realm, an opt-in Spring Security authentication probe, automated tests and a same-origin Spring session page.
+Spring session identity, backend authorization, the local PostgreSQL access schema and security tests.
 
 ## Relevant references
 
-- [Project status](../PROJECT_STATUS.md), [history](HISTORY.md) and [roadmap](../docs/ROADMAP.md)
-- [U2](../docs/DECISIONS.md#u2-browser-session-evaluation), [security](../docs/SECURITY.md) and [verification](../docs/TESTING.md#keycloak-authentication)
+- [U3](../docs/DECISIONS.md#u3-school-permissions), [U4](../docs/DECISIONS.md#u4-school-isolation) and [school isolation](../docs/SECURITY.md#school-isolation)
+- [Database controls](../docs/DATABASE.md#school-access-storage) and [verification](../docs/TESTING.md#school-access-verification)
 
 ## Acceptance criteria
 
-- Verify authorization code with PKCE, invalid login, token rejection, expiry, rotation, revocation and logout.
-- Verify CSRF, cookie attributes, session rotation, concurrent refresh, idle expiry and SSO logout.
-- Preserve public health and deny the probe by default.
+- Exercise all six roles. Deny unrelated resources, inactive membership, wrong actions and cross-school requests.
+- Verify permission changes without signing in again. Keep platform grants separate.
+- Verify RLS under a restricted role, missing context, transaction reuse and tenant foreign keys.
 
 ## Task-specific constraints
 
-Synthetic data on loopback only. No school roles, permissions, tenant workflows, application schema changes or deployment.
+Local synthetic data only. No Phase 05, deployment or product workflows.
 
 ## Authorization status
 
-Owner approved U2, SF-030 closing verification and a feature PR. Merge, deployment and Phase 04 are not authorized.
+The owner approved SF-040, U3, U4, closing verification, a feature commit, push and PR to main. Merge and Phase 05 remain unauthorized.
 
 ## Execution status
 
-Verified on Linux from `ab2bbd0` plus SF-030 changes. Keycloak 26.8.4 and PostgreSQL reported healthy. Maven Wrapper clean verification passed 23 tests with no skips on Java 21. Chromium and the packaged backend passed the [local verification](../README.md#verify-authentication-locally), including actual expiry, logout and revocation before expiry, and rejection of reused refresh credentials. The commands exited 0.
+Local implementation on Linux from `e574a05` plus SF-040 changes. Java 21 Maven Wrapper clean verification passed 36 tests with zero skips. See [history](HISTORY.md) for local integration results and limitations.
 
-The [image review](../docs/DEPLOYMENT.md#local-keycloak) remains open. Trivy detected no findings in the 63 scanned runtime Java packages. Chromium verified the Spring session criteria with a one-minute test idle limit. Frontend lint, typecheck, build and audit passed. PostgreSQL health and persistence passed.
+`./mvnw -B -ntp -C clean verify`, `python3 -IBu scripts/verify-school-access.py` and `./scripts/verify-postgres.sh` exited 0. V001 passed on an empty database and alongside a retained SF-020 marker. Trivy 0.70.0 found no vulnerabilities in 66 packaged Java dependencies with the 2026-12-31 database. The earlier container findings remain open. No live school data, dashboard or production audit store was tested.
+
+The SF-030 Keycloak and browser-session regression scripts each exited 0 on a direct rerun after an ambiguous outer shell status. The 24 changed files passed link, whitespace and secret checks.
