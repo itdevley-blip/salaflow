@@ -7,10 +7,18 @@ import {
   ArrowLeft, BookOpen, CalendarCheck, ChartColumn, ChevronRight, CircleHelp,
   Globe, GraduationCap, Keyboard, LayoutGrid, School, Users,
 } from "lucide-react";
+import type { Dashboard } from "../dashboard/session";
 import { Panel } from "@/components/ui/feedback";
 import { navigation, sections, type Section } from "@/i18n/navigation";
 
 export const CopyContext = createContext(navigation.km);
+
+export const DashboardContext = createContext<Dashboard | undefined>(undefined);
+
+function useLinks() {
+  const data = useContext(DashboardContext);
+  return data ? sections.filter((key) => key === "help" || data.capabilities.includes(key)) : [];
+}
 
 const tiles = {
   students: { Icon: GraduationCap, style: "bg-mint text-primary" },
@@ -23,17 +31,18 @@ const tiles = {
 
 const item = "flex min-h-control items-center gap-3 rounded-control px-4 py-2 font-medium text-muted hover:bg-canvas aria-[current=page]:bg-mint aria-[current=page]:font-bold aria-[current=page]:text-primary";
 
-export function Navigation({ hasSchool, onNavigate }: { hasSchool: boolean; onNavigate?: () => void }) {
+export function Navigation({ onNavigate }: { onNavigate?: () => void }) {
   const text = useContext(CopyContext);
+  const links = useLinks();
   const active = useSelectedLayoutSegment();
   return (
     <nav aria-label={text.navigation} className="flex flex-1 flex-col gap-1">
       <p className="mb-2 px-4 text-sm font-medium text-muted">{text.navigation}</p>
       <Link href="/app" className={item} onNavigate={onNavigate}
-        aria-current={!active || !hasSchool ? "page" : undefined}>
+        aria-current={!active ? "page" : undefined}>
         <LayoutGrid aria-hidden size={21} />{text.home}
       </Link>
-      {hasSchool && sections.map((section) => {
+      {links.map((section) => {
         const { Icon } = tiles[section];
         return (
           <Link key={section} href={`/app/${section}`} onNavigate={onNavigate}
@@ -49,11 +58,34 @@ export function Navigation({ hasSchool, onNavigate }: { hasSchool: boolean; onNa
 
 export function QuickLinks() {
   const text = useContext(CopyContext);
+  const links = useLinks();
+  const data = useContext(DashboardContext);
+  const metrics = links.filter((section) => section === "students" || section === "classes" || section === "teachers");
   return (
+    <>
+      {metrics.length > 0 && (
+        <dl aria-label={text.totals} className="mb-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-4">
+          {metrics.map((key) => {
+            const { Icon, style } = tiles[key];
+            const count = data?.counts?.[key];
+            return (
+              <div key={key} className="rounded-panel border border-line bg-surface p-inset shadow-panel">
+                <dt className="flex items-center gap-3 font-medium">
+                  <span className={`rounded-control p-2 ${style}`}><Icon aria-hidden size={20} /></span>
+                  {text.links[key][0]}
+                </dt>
+                <dd className="mt-3 font-semibold text-muted">
+                  {count === undefined ? text.unavailable : <span className="text-2xl text-ink">{count}</span>}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      )}
     <section aria-labelledby="shortcuts">
       <h2 id="shortcuts" className="mb-4 text-section font-bold">{text.shortcuts}</h2>
       <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
-        {sections.map((section) => {
+        {links.map((section) => {
           const { Icon, style } = tiles[section];
           const [name, description] = text.links[section];
           return (
@@ -72,6 +104,7 @@ export function QuickLinks() {
         })}
       </ul>
     </section>
+    </>
   );
 }
 

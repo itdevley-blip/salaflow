@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ApplicationShell } from "@/components/navigation/shell";
 
 export const metadata: Metadata = {
-  title: "SalaFlow · ម៉ឺនុយ / Navigation",
+  title: "SalaFlow · ផ្ទាំងគ្រប់គ្រង / Dashboard",
   robots: { index: false },
 };
 
